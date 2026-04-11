@@ -208,9 +208,7 @@
         
 
 
-<script>
-  console.log("oi");
-</script>      
+      
 <script src="js/login.js"></script>
 
 

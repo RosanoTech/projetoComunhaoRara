@@ -1,4 +1,5 @@
 <?php
+session_start();
 include_once '../config/conexao.php';
 
    
@@ -36,7 +37,6 @@ include_once '../config/conexao.php';
                 }        
                 
 
-                session_start();
                 $_SESSION['id'] = $row_usuario['id'];
                 $_SESSION['cpf'] = $cpf;
                 $_SESSION['username'] = $row_usuario['username'];

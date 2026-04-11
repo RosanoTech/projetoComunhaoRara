@@ -12,7 +12,7 @@ function login(){
 
     $.ajax({
         type: 'POST',//método
-        url:'valida.php',
+        url:'actions/valida.php',
         cache: false,
         //dataType: 'JSON'
         //data: 'usuario='+usuario+'senha='+senha,
