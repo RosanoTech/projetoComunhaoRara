@@ -151,8 +151,16 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         </table>
     </div>
 
-    <script src="../js/adm.js"></script>
-
+    
+    <footer class="site-footer fade-in">
+        © 2025 Comunhão Rara - Todos os direitos reservados.<br>
+        <small style="color: #ff4444;">
+            Desenvolvido por <a href="https://github.com/RosanoTech" target="_blank" style="color: #ff7777; text-decoration: none;">Gustavo Rosano</a>
+        </small>
+    </footer>
+    
+    
+<script src="../js/adm.js"></script>
 </body>
 
 </html>
