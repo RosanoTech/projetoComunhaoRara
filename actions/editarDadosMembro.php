@@ -16,7 +16,7 @@ require_once '../src/Infrastructure/Persistence/PDOMembroRepository.php';
 require_once '../src/Application/UseCases/ValidarTokenAcesso.php';
 
 $token_url = $_GET['token'] ?? '';
-$chave_secreta = "SoftwareHouse_Jatai_2026";
+$chave_secreta = "SoftwareHouse_Jatai_2026_editar_membros_igreja_rara_comunhao_JWT_Gustavo";
 
 // --- VALIDANDO TOKEN ---
 $tokenRepo = new PDOTokenRepository($pdo);
