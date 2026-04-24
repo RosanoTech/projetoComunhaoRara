@@ -55,11 +55,11 @@ $(document).on('hidden.bs.modal', '.modal', function () {
 
 $(document).ready(function () {
   let ultimoCpfVerificado = "";
-  flatpickr('#data_nascimento', {
-    dateFormat: 'd/m/Y',
-    locale: 'pt',
-    allowInput: true,
-  });
+  //flatpickr('#data_nascimento', {
+   // dateFormat: 'd/m/Y',
+   // locale: 'pt',
+   // allowInput: true,
+  //});
 
   function atualizarFilhos() {
     $('#quantos-filhos-div').toggle($('#tem_filhos').val() === 'sim');

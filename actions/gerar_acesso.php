@@ -22,8 +22,8 @@ use PHPMailer\PHPMailer\PHPMailer;
 header('Content-Type: application/json');
 
 // --- DADOS RECEBIDOS ---
-$cpf = $_POST['cpf'] ?? null;
-
+//$cpf = $_POST['cpf'] ?? null;
+$cpf = 37072303847;
 if (!$cpf) {
     echo json_encode(['status' => 'error', 'message' => 'CPF é obrigatório.']);
     exit;
