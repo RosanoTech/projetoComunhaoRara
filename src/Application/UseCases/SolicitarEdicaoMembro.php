@@ -56,6 +56,7 @@ class SolicitarEdicaoMembro {
             $mail->SMTPAuth   = true;
             $mail->Username   = 'larissa@midiajatai.com.br';
             $mail->Password   = 'R!ssal@979062Gym'; // Senha de exemplo, deve vir de config segura
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port       = 465;
             $mail->CharSet    = 'UTF-8';
 
