@@ -323,7 +323,8 @@ $('#cpf').on('input', function () {
   this.value = v;
 
   // Verificação automática ao preencher tudo
-  if (raw.length === 11 && raw !== ultimoCpfVerificado) {
+  // if (raw.length === 11 && raw !== ultimoCpfVerificado) {
+  if (raw.length === 11) {
     ultimoCpfVerificado = raw;
 
     $.ajax({
