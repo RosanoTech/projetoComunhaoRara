@@ -4,7 +4,7 @@
 
 // --- CONFIGURAÇÕES E DEPENDÊNCIAS ---
 // Ajuste o caminho se o vendor estiver na raiz: require_once '../vendor/autoload.php';
-require_once 'vendor/autoload.php';
+require_once '../vendor/autoload.php';
 require_once '../config/conexao.php';
 
 // Importando as classes da nossa Arquitetura Limpa
