@@ -3,7 +3,7 @@
 // Esta página valida o token JWT e, se válido, exibe o formulário de edição.
 
 // --- CONFIGURAÇÕES E DEPENDÊNCIAS ---
-require_once 'vendor/autoload.php';
+require_once '../vendor/autoload.php';
 require_once '../config/conexao.php';
 
 // Importando as classes da nossa Arquitetura Limpa
