@@ -138,6 +138,7 @@ $(document).ready(function () {
       data: { cpf: cpf },
       dataType: 'json',
       success: function (resposta) {
+        console.log(resposta);
         if (resposta.status === 'success') {
           // Fecha o modal atual e mostra uma mensagem de sucesso
           modalCpf.modal('hide');
