@@ -46,6 +46,7 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <title>Atualizar Meus Dados - Comunhão Rara</title>
@@ -53,6 +54,7 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/cadastromembros.css">
 </head>
+
 <body>
     <div class="container mt-5">
         <h1 class="h1_2">Olá, <?= htmlspecialchars($dadosMembro['nome']) ?>!</h1>
@@ -62,7 +64,7 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
             <input type="hidden" name="id" value="<?= $dadosMembro['id'] ?>">
             <input type="hidden" name="cpf" value="<?= $dadosMembro['cpf'] ?>">
             <input type="hidden" name="token_utilizado" value="<?= $token_url ?>">
-            
+
             <div class="form-group">
                 <label>Nome Completo:</label>
                 <input type="text" name="nome" class="form-control" value="<?= htmlspecialchars($dadosMembro['nome']) ?>" required>
@@ -70,7 +72,7 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <div class="form-group">
                 <label>Data de Nascimento:</label>
-                <input type="date" name="data_nascimento" class="form-control" value="<?= htmlspecialchars($dadosMembro['data_nascimento']) ?>" required>
+                <input type="text" name="data_nascimento" class="form-control" value="<?= htmlspecialchars($dadosMembro['data_nascimento']) ?>" required>
             </div>
 
             <div class="form-group">
@@ -159,30 +161,31 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-    $('#formAtualizar').on('submit', function(e) {
-        e.preventDefault();
-        const dados = $(this).serialize();
+        $('#formAtualizar').on('submit', function(e) {
+            e.preventDefault();
+            const dados = $(this).serialize();
 
-        $.ajax({
-            url: 'salvar_final.php',
-            method: 'POST',
-            data: dados,
-            dataType: 'json',
-            success: function(res) {
-                if(res == '3') {
-                    Swal.fire('Sucesso!', 'Seus dados foram salvos e o link de acesso foi desativado.', 'success')
-                    .then(() => {
-                        window.location.href = '../index.php'; // Redireciona para o início
-                    });
-                } else {
-                    Swal.fire('Erro!', 'Ocorreu um erro ao salvar os dados.', 'error');
+            $.ajax({
+                url: 'salvar_final.php',
+                method: 'POST',
+                data: dados,
+                dataType: 'json',
+                success: function(res) {
+                    if (res == '3') {
+                        Swal.fire('Sucesso!', 'Seus dados foram salvos e o link de acesso foi desativado.', 'success')
+                            .then(() => {
+                                window.location.href = '../index.php'; // Redireciona para o início
+                            });
+                    } else {
+                        Swal.fire('Erro!', 'Ocorreu um erro ao salvar os dados.', 'error');
+                    }
+                },
+                error: function() {
+                    Swal.fire('Erro!', 'Falha de comunicação com o servidor.', 'error');
                 }
-            },
-            error: function() {
-                Swal.fire('Erro!', 'Falha de comunicação com o servidor.', 'error');
-            }
+            });
         });
-    });
     </script>
 </body>
+
 </html>
