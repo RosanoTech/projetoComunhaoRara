@@ -149,7 +149,15 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
                         <option value="nao" <?= $dadosMembro['tem_filhos'] == 'nao' ? 'selected' : '' ?>>Não</option>
                     </select>
                 </div>
+                <div class="col-md-6"><label>Já fez o Avançai?</label>
+                    <select id="avancai" name="avancai" required>
+                        <option value="sim" <?= $dadosMembro['avancai'] == 'sim' ? 'selected' : '' ?>>Sim</option>
+                        <option value="nao" <?= $dadosMembro['avancai'] == 'nao' ? 'selected' : '' ?>>Não</option>
+                    </select>
+                </div>
             </div>
+
+
 
             <div class="mt-4 text-center">
                 <button type="submit" class="btn btn-success btn-lg">Finalizar e Salvar Dados</button>
@@ -169,7 +177,7 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
                 url: 'salvar_final.php',
                 method: 'POST',
                 data: dados,
-               // dataType: 'json',
+                // dataType: 'json',
                 success: function(res) {
                     if (res == '3') {
                         Swal.fire('Sucesso!', 'Seus dados foram salvos e o link de acesso foi desativado.', 'success')
