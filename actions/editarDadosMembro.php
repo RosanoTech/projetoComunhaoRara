@@ -169,7 +169,7 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
                 url: 'salvar_final.php',
                 method: 'POST',
                 data: dados,
-                dataType: 'json',
+               // dataType: 'json',
                 success: function(res) {
                     if (res == '3') {
                         Swal.fire('Sucesso!', 'Seus dados foram salvos e o link de acesso foi desativado.', 'success')
