@@ -5,13 +5,14 @@ use Firebase\JWT\JWT;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-class SolicitarEdicaoMembro {
+class SolicitarEdicaoMembro
+{
     private MembroRepositoryInterface $membroRepo;
     private TokenRepositoryInterface $tokenRepo;
     private string $chaveSecreta;
 
     public function __construct(
-        MembroRepositoryInterface $membroRepo, 
+        MembroRepositoryInterface $membroRepo,
         TokenRepositoryInterface $tokenRepo,
         string $chaveSecreta
     ) {
@@ -20,7 +21,8 @@ class SolicitarEdicaoMembro {
         $this->chaveSecreta = $chaveSecreta;
     }
 
-    public function executar(string $cpf): array {
+    public function executar(string $cpf): array
+    {
         // 1. Verificar se o membro existe
         $membro = $this->membroRepo->findByCpf($cpf);
         if (!$membro) {
@@ -39,7 +41,7 @@ class SolicitarEdicaoMembro {
         $expira = new DateTime();
         $expira->modify('+1 hour');
         $tokenEntity = new AcessoToken($membro->cpf, $jwt, $expira);
-        
+
         if (!$this->tokenRepo->save($tokenEntity)) {
             return ['status' => 'error', 'message' => 'Erro ao salvar token no banco de dados.'];
         }
@@ -48,19 +50,20 @@ class SolicitarEdicaoMembro {
         return $this->enviarEmail($membro, $jwt);
     }
 
-    private function enviarEmail(Membro $membro, string $jwt): array {
+    private function enviarEmail(Membro $membro, string $jwt): array
+    {
         $mail = new PHPMailer(true);
         try {
             $mail->isSMTP();
-            $mail->Host       = 'mail.midiajatai.com.br';
+            $mail->Host       = 'mail.raravgp.com.br';
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'larissa@midiajatai.com.br';
-            $mail->Password   = 'R!ssal@979062Gym'; // Senha de exemplo, deve vir de config segura
+            $mail->Username   = 'admin@raravgp.com.br';
+            $mail->Password   = 'R@ra_2026!igrejaVgp'; // Senha de exemplo, deve vir de config segura
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port       = 465;
             $mail->CharSet    = 'UTF-8';
 
-           $mail->setFrom('larissa@midiajatai.com.br', 'Contato - Comunhão Rara');
+            $mail->setFrom('admin@raravgp.com.br', 'Contato - Comunhão Rara');
             $mail->addAddress($membro->email, $membro->nome);
 
             $link = "http://localhost/projetoComunhãoRara/actions/editarDadosMembro.php?token=" . $jwt;
@@ -82,4 +85,3 @@ class SolicitarEdicaoMembro {
         }
     }
 }
-?>
