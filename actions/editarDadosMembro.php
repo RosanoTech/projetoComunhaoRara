@@ -32,7 +32,7 @@ if (!$tokenValidado) {
 
 // Se o token for válido, buscamos os dados do membro para preencher o formulário
 $membro = $membroRepo->findByCpf($tokenValidado->cpf);
-
+//echo "CPF " . $tokenValidado->cpf;
 if (!$membro) {
     die("<h1>Membro não encontrado para este token.</h1>");
 }
@@ -169,6 +169,11 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
+        const cpf = <?php echo json_encode($tokenValidado->cpf); ?>;
+        console.log(cpf);
+    </script>
+    
+    <script>
         $('#formAtualizar').on('submit', function(e) {
             e.preventDefault();
             const dados = $(this).serialize();
@@ -194,6 +199,7 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
             });
         });
     </script>
+
 </body>
 
 </html>
