@@ -171,6 +171,7 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
     <script>
         const cpf = <?php echo json_encode($tokenValidado->cpf); ?>;
         console.log(cpf);
+        
     </script>
     
     <script>
