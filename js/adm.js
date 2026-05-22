@@ -12,40 +12,59 @@ console.log('Comecei');
 // 📋 Carregar lista de membros
 // ==============================
 function carregarMembros() {
+
   obj = "dadosMembros.php";
+
   $.getJSON(obj, { format: "json" })
+
     .done(function (data) {
+
       console.log(data);
 
-      dadosObj = data; // salva para usar depois
+      dadosObj = data;
 
       if ($.fn.DataTable.isDataTable("#tabelaMembros")) {
         $("#tabelaMembros").DataTable().clear().destroy();
       }
 
       t = $("#tabelaMembros").DataTable({
+
         data: data,
-        dom: 't', // remove barra de pesquisa padrão
+        dom: 't',
         paging: false,
         searching: true,
         info: false,
+
         columns: [
+
           { data: "id" },
           { data: "nome" },
           { data: "cpf" },
+
           {
             data: null,
+
             createdCell: function (td, cellData, rowData) {
+
               $(td).addClass("text-center");
+
               $(td).html(`
                 <div class="btn-group">
-                  <button class="btn btn-sm btn-primary" onclick="editar(${rowData.id})">
-                    <i class="bi bi-pencil"></i> Editar
+
+                  <button
+                    class="btn btn-sm btn-primary btn-editar"
+                    data-id="${rowData.id}"
+                  >
+                    Editar
                   </button>
-                  <button class="btn btn-sm btn-danger" data-toggle="modal" data-target="#modalConfirmacao"
-                          onclick="abrirModalConfirmacao(${rowData.id})">
-                    <i class="bi bi-trash"></i> Excluir
+
+                  <button
+                    class="btn btn-sm btn-danger btn-excluir"
+                    data-id="${rowData.id}"
+                  >
+                    Excluir
                   </button>
+
                 </div>
               `);
             }
@@ -53,243 +72,278 @@ function carregarMembros() {
         ],
       });
 
-      // 🔎 Integração com a barra de pesquisa customizada
-      $("#searchInput").off("keyup").on("keyup", function () {
-        t.search(this.value).draw();
-      });
+      $("#searchInput")
+        .off("keyup")
+        .on("keyup", function () {
 
+          t.search(this.value).draw();
+        });
     });
 }
 
-carregarMembros();
+$(document).ready(function () {
 
-// ==============================
-// 💾 Salvar edição
-// ==============================
-function salvar() {
-  if (!membroSelecionado) return alert("Nenhum membro selecionado.");
-
-  const dados = {};
-  $("#modalEditar .modal-body input").each(function () {
-    const campo = $(this).attr("id").replace("edit", "").toLowerCase();
-    dados[campo] = $(this).val();
-  });
-
-  dados.id = membroSelecionado.id;
-
-  $.ajax({
-    url: "dadosMembros.php",
-    type: "POST",
-    data: dados,
-    success: function () {
-      alert("Membro atualizado com sucesso!");
-      $("#modalEditar").modal("hide");
-      carregarMembros();
-    },
-    error: function () {
-      alert("Erro ao atualizar o membro.");
-    }
-  });
-}
-
-// ==============================
-// 🗑️ Excluir membro
-// ==============================
-function abrirModalConfirmacao(id) {
-  idExcluir = id;
-  console.log("id para excluir " + idExcluir);
-}
-
-function deletar() {
-  $.ajax({
-    type: 'POST',
-    url: 'excluir.php',
-    cache: false,
-    data: { id: idEditar },
-    success: function (d) {
-      console.log("entrei no ajax");
-      console.log(d);
-      if (d == '3') {
-        $('#modalConfirmacao').modal('hide');
-        alert("Sucesso ao excluir");
-        setTimeout("window.location.href='administrativo.php'", 7000);
-      } else {
-        $('#modalConfirmacao').modal('hide');
-        alert("Erro ao excluir");
-        setTimeout("window.location.href='administrativo.php'", 10000);
-      }
-    }
-  });
-}
-
-function confirmarExclusao() {
-  $.ajax({
-    url: "dadosMembros.php",
-    type: "POST",
-    data: { id: membroSelecionado.id, acao: "excluir" },
-    success: function () {
-      alert("Membro excluído com sucesso!");
-      carregarMembros();
-    },
-    error: function () {
-      alert("Erro ao excluir o membro.");
-    }
-  });
-}
-
-// ==============================
-// ➕ Criar / Editar membro
-// ==============================
-function criarCadastro() {
-  membroSelecionado = null;
-  $("#modalEditar input").val("");
-  $("#modalEditar").modal("show");
-}
-
-function editar(id) {
-  idEditar = id;
-  console.log(idEditar);
-  membroSelecionado = dadosObj.find(m => m.id == id);
-  if (!membroSelecionado) return alert("Membro não encontrado.");
-
-  $.each(membroSelecionado, function (key, valor) {
-    $(`#edit${key.charAt(0).toUpperCase() + key.slice(1)}`).val(valor).trigger("change");
-  });
-
-  $("#modalEditar").modal("show");
-}
-
-$('#tabelaMembros').on('click', 'tr', function () {
-  var dado = t.row($(this)).data();
-  console.log(dado);
-  $.each(dado, function (key, valor) {
-    if (key == 'id') {
-      idEditar = valor;
-    }
-    $('.' + key).val(valor).trigger('change');
-  });
+  carregarMembros();
 });
 
-// ==============================
-// ✏️ Editar dados do usuário
-// ==============================
+// ==========================================
+// ⚡ BOTÃO EDITAR
+// ==========================================
+$('#tabelaMembros').on('click', '.btn-editar', function (e) {
 
-function editarDadosUsuario() {
-  const loading = document.getElementById("loading");
+  e.stopPropagation();
 
-  const cpf = $("#editCPF").val();
-  const nome = $("#editNome").val();
-  const telefone = $("#editTelefone").val();
+  var id = $(this).data('id');
 
-  // 🔴 VALIDAÇÃO (ANTES do loading)
-  if (!cpf || !nome || !telefone) {
-    $("#minhaModal3").modal("show");
+  idEditar = id;
+
+  console.log("Editando ID:", idEditar);
+
+  membroSelecionado = dadosObj.find(m => m.id == id);
+
+  if (!membroSelecionado) {
+    alert("Membro não encontrado.");
     return;
   }
 
-  // ✅ A PARTIR DAQUI VAI SALVAR → MOSTRA LOADING
-  loading.style.display = "flex";
+  // PREENCHE O FORMULÁRIO
+  $.each(membroSelecionado, function (key, valor) {
+
+    if ($("#" + key).length) {
+
+      $("#" + key)
+        .val(valor)
+        .trigger("change");
+    }
+  });
+
+  console.log("Membro carregado:", membroSelecionado);
+
+  $("#modalEditar").modal("show");
+});
+
+// ==========================================
+// ⚡ BOTÃO EXCLUIR
+// ==========================================
+$('#tabelaMembros').on('click', '.btn-excluir', function (e) {
+
+  e.stopPropagation();
+
+  var id = $(this).data('id');
+
+  idExcluir = id;
+
+  console.log("Preparando exclusão:", idExcluir);
+
+  $("#modalConfirmacao").modal("show");
+});
+
+// ==========================================
+// ✏️ EDITAR MEMBRO
+// ==========================================
+function editarDadosUsuario() {
+
+  const loading = document.getElementById("loading");
+
+  const cpf = $("#cpf").val();
+  const nome = $("#nome").val();
+  const telefone = $("#numero_telefone").val();
+
+  // VALIDAÇÃO
+  if (!cpf || !nome || !telefone) {
+
+    $("#minhaModal3").modal("show");
+
+    return;
+  }
+
+  const dados = $("#form-membros").serialize();
+
+  console.log("DADOS ENVIADOS:");
+  console.log(dados);
+
+  if (loading) {
+    loading.style.display = "flex";
+  }
 
   $.ajax({
-    url: "editarMembro.php", // ou o endpoint que você usa
+
+    url: "./editar.php",
+
     type: "POST",
-    data: $("#form-membros").serialize(),
+
+    data: dados,
+
     success: function (res) {
-      loading.style.display = "none";
-      $("#modalEditar").modal("hide");
-      $("#minhaModal").modal("show"); // sucesso
-      $("#tabelaMembros").DataTable().ajax.reload(null, false);
+
+      console.log("RESPOSTA PHP:", res);
+
+      if (loading) {
+        loading.style.display = "none";
+      }
+
+      res = res.toString().trim();
+
+      if (res == '3') {
+
+        $("#modalEditar").modal("hide");
+
+        $("#minhaModal").modal("show");
+
+        carregarMembros();
+
+      } else {
+
+        console.log("Erro retorno PHP:", res);
+
+        $("#minhaModal2").modal("show");
+      }
     },
-    error: function () {
-      loading.style.display = "none";
-      $("#minhaModal2").modal("show"); // erro
+
+    error: function (xhr, status, error) {
+
+      if (loading) {
+        loading.style.display = "none";
+      }
+
+      console.log("STATUS:", status);
+      console.log("ERRO:", error);
+      console.log("RESPOSTA:", xhr.responseText);
+
+      $("#minhaModal2").modal("show");
     }
   });
 }
 
+// ==========================================
+// 🗑️ EXCLUIR MEMBRO
+// ==========================================
+function deletar() {
 
-// ==============================
-// 🏠 Funções de CEP
-// ==============================
+  if (!idExcluir) {
 
-// Limpa os campos da modal editar
-function limpaFormularioCepEditar() {
-  $("#editRua").val("");
-  $("#editBairro").val("");
-  $("#editCidade").val("");
-  $("#editEstado").val("");
+    alert("Nenhum ID selecionado.");
+
+    return;
+  }
+
+  $.ajax({
+
+    type: 'POST',
+
+    url: '../actions/excluir.php',
+
+    data: {
+      id: idExcluir
+    },
+
+    success: function (d) {
+
+      console.log("Resposta exclusão:", d);
+
+      $('#modalConfirmacao').modal('hide');
+
+      d = d.toString().trim();
+
+      if (d == '3') {
+
+        alert("Sucesso ao excluir");
+
+        carregarMembros();
+
+      } else {
+
+        alert("Erro ao excluir.");
+      }
+    },
+
+    error: function (xhr, status, error) {
+
+      $('#modalConfirmacao').modal('hide');
+
+      console.log(xhr.responseText);
+
+      alert("Erro de comunicação com o servidor.");
+    }
+  });
 }
 
-// Callback do ViaCEP
+// ==========================================
+// 🏠 CEP
+// ==========================================
+function limpaFormularioCepEditar() {
+
+  $("#rua").val("");
+  $("#bairro").val("");
+  $("#cidade").val("");
+  $("#estado").val("");
+}
+
 function meu_callback_editar(conteudo) {
+
   if (!("erro" in conteudo)) {
-    $("#editRua").val(conteudo.logradouro || '');
-    $("#editBairro").val(conteudo.bairro || '');
-    $("#editCidade").val(conteudo.localidade || '');
-    $("#editEstado").val(conteudo.uf || '');
+
+    $("#rua").val(conteudo.logradouro || '');
+    $("#bairro").val(conteudo.bairro || '');
+    $("#cidade").val(conteudo.localidade || '');
+    $("#estado").val(conteudo.uf || '');
+
   } else {
+
     limpaFormularioCepEditar();
+
     alert("CEP não encontrado.");
   }
 }
 
-// Função principal de pesquisa do CEP
 function pesquisacepEditar(valor) {
+
   var cep = valor.replace(/\D/g, "");
+
   if (cep !== "") {
+
     var validacep = /^[0-9]{8}$/;
+
     if (validacep.test(cep)) {
-      // Mostra "..." enquanto busca
-      $("#editRua").val("...");
-      $("#editBairro").val("...");
-      $("#editCidade").val("...");
-      $("#editEstado").val("...");
+
+      $("#rua").val("...");
+      $("#bairro").val("...");
+      $("#cidade").val("...");
+      $("#estado").val("...");
 
       var script = document.createElement("script");
-      script.src = "https://viacep.com.br/ws/" + cep + "/json/?callback=meu_callback_editar";
+
+      script.src =
+        "https://viacep.com.br/ws/" +
+        cep +
+        "/json/?callback=meu_callback_editar";
+
       document.body.appendChild(script);
+
     } else {
+
       limpaFormularioCepEditar();
+
       alert("Formato de CEP inválido.");
     }
+
   } else {
+
     limpaFormularioCepEditar();
   }
 }
 
-// Evento automático no campo CEP (executa ao sair do campo)
 $(document).ready(function () {
-  $("#editCEP").on("blur", function () {
+
+  $("#cep").on("blur", function () {
+
     pesquisacepEditar(this.value);
   });
 
-  // Máscara simples de CEP (xxxxx-xxx)
-  $("#editCEP").on("input", function () {
-    this.value = this.value.replace(/\D/g, "").replace(/^(\d{5})(\d{3})$/, "$1-$2");
+  $("#cep").on("input", function () {
+
+    this.value = this.value
+      .replace(/\D/g, "")
+      .replace(/^(\d{5})(\d{3})$/, "$1-$2");
   });
 });
-
-
-function mostrarModal(idModal) {
-  const $modal = $(idModal);
-  $modal.modal('show');
-
-  // foco no título para acessibilidade
-  $modal.on('shown.bs.modal', function () {
-    $modal.find('.modal-title').first().focus();
-  });
-}
-
-function mostrarModalSucesso() {
-  mostrarModal('#minhaModal');
-}
-
-function mostrarModalErroGenerico() {
-  mostrarModal('#minhaModal2');
-}
-
-function mostrarModalCamposObrigatorios() {
-  mostrarModal('#minhaModal3');
-  
-}
-

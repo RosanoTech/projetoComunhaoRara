@@ -26,7 +26,7 @@
     <input type="hidden" id="id" name="id" value="" />
 
     <label>CPF:</label>
-    <input type="text" id="cpf" name="cpf" value="" disabled />
+    <input type="text" id="cpf" name="cpf" value="" readonly />
 
     <label>Nome completo:</label>
     <input type="text" id="nome" name="nome" value="" required />
@@ -99,7 +99,7 @@
       <option value="nao">Não</option>
     </select>
 
-    <button type="submit" class="botao-gradiente">
+    <button type="submit" class="botao-xente">
       Salvar alterações
     </button>
 

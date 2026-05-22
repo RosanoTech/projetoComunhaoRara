@@ -27,12 +27,11 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
 
     <link rel="icon" type="image/jpeg" href="../assets/image_logo2.jpeg" />
 
-    <!-- CSS -->
     <link rel="stylesheet" href="../css/cadastromembros.css">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
-    <!-- JS -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
@@ -99,14 +98,111 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
             cursor: pointer;
         }
 
-        table {
-            width: 100%;
+        /* ======================================================== */
+        /* 🛠️ CORREÇÃO E ESTILIZAÇÃO COMPLETA DA TABELA DARK         */
+        /* ======================================================== */
+        
+        .table-container {
+            margin-top: 20px;
             background: #1b1b1b;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        table#tabelaMembros {
+            width: 100% !important;
+            background: #1b1b1b !important;
+            border-collapse: collapse !important;
+            margin: 0 auto !important;
         }
 
         th {
-            background-color: #ff4444;
-            color: white;
+            background-color: #ff4444 !important;
+            color: white !important;
+            border: none !important;
+            padding: 12px 10px !important;
+        }
+
+        /* Neutraliza o fundo branco/cinza que o DataTables injeta nas linhas (.odd e .even) */
+        table#tabelaMembros tbody tr.odd,
+        table#tabelaMembros tbody tr.even,
+        table#tabelaMembros tbody tr {
+            background-color: #1b1b1b !important;
+            background: #1b1b1b !important;
+            color: #eee !important;
+            border-bottom: 1px solid #2b2b2b !important;
+        }
+
+        /* Garante visibilidade e contraste para textos secundários ou opacos dentro das linhas */
+        table#tabelaMembros tbody tr td {
+            color: #eee !important;
+            padding: 12px 10px !important;
+            vertical-align: middle !important;
+        }
+
+        /* Adiciona um efeito suave de hover ao passar o mouse nas linhas */
+        table#tabelaMembros tbody tr:hover,
+        table#tabelaMembros tbody tr.odd:hover,
+        table#tabelaMembros tbody tr.even:hover {
+            background-color: #252525 !important;
+            background: #252525 !important;
+        }
+
+        /* Customiza os elementos nativos gerados pelo DataTables (paginação, info) */
+        .dataTables_wrapper .dataTables_info,
+        .dataTables_wrapper .dataTables_paginate,
+        .dataTables_wrapper .dataTables_length {
+            color: #eee !important;
+            margin-top: 15px;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            color: #eee !important;
+            border-radius: 4px;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: #ff4444 !important;
+            color: white !important;
+            border: 1px solid #ff4444 !important;
+        }
+
+        /* Oculta o campo de busca padrão duplicado do plugin (já que você usa o seu personalizado) */
+        .dataTables_wrapper .dataTables_filter {
+            display: none !important;
+        }
+
+        /* ======================================================== */
+
+        /* Estilos customizados para o modal combinar com o tema dark */
+        .modal-content {
+            background-color: #1f1f1f;
+            color: #fff;
+            border: 1px solid #444;
+        }
+        .modal-header {
+            border-bottom: 1px solid #444;
+        }
+        .modal-footer {
+            border-top: 1px solid #444;
+        }
+        .modal-body input {
+            background-color: #2b2b2b;
+            color: #fff;
+            border: 1px solid #555;
+        }
+        .modal-body input:focus {
+            background-color: #333;
+            color: #fff;
+        }
+        .modal-body label {
+            color: #ccc;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px 0;
         }
     </style>
 </head>
@@ -119,7 +215,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         <img src="../assets/image_logo2.jpeg" alt="logo comunhão">
     </div>
 
-    <h1>Olá <?php echo $_SESSION['nome']; ?>!</h1>
+    <h1>Olá <?php echo htmlspecialchars($_SESSION['nome']); ?>!</h1>
 
     <a href="sair.php">
         <button class="create-btn">Sair</button>
@@ -132,13 +228,11 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
     </div>
 
     <div class="action-buttons">
-        <a href="../actions/cadastroMembros.php" target="_blank">
-            <button class="create-btn">Criar Cadastro</button>
-        </a>
+        <button class="create-btn" onclick="criarCadastro()">Criar Cadastro</button>
     </div>
 
     <div class="table-container">
-        <table id="tabelaMembros">
+        <table id="tabelaMembros" class="table table-striped">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -151,7 +245,83 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         </table>
     </div>
 
-    
+    <div class="modal fade" id="modalEditar" tabindex="-1" role="dialog" aria-labelledby="modalEditarLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="color:#fff;">&times;</span></button>
+                    <h4 class="modal-title" id="modalEditarLabel" style="color: #ff4444;">Editar Membro</h4>
+                </div>
+                <form id="form-membros" onsubmit="event.preventDefault(); editarDadosUsuario();">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="editNome">Nome</label>
+                            <input type="text" class="form-group form-control" id="editNome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editCpf">CPF</label>
+                            <input type="text" class="form-control" id="editCpf" name="cpf" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editTelefone">Telefone</label>
+                            <input type="text" class="form-control" id="editTelefone" name="telefone">
+                        </div>
+                        <div class="form-group">
+                            <label for="editCEP">CEP</label>
+                            <input type="text" class="form-control" id="editCEP" name="cep">
+                        </div>
+                        <div class="form-group">
+                            <label for="editRua">Rua</label>
+                            <input type="text" class="form-control" id="editRua" name="rua">
+                        </div>
+                        <div class="form-group">
+                            <label for="editBairro">Bairro</label>
+                            <input type="text" class="form-control" id="editBairro" name="bairro">
+                        </div>
+                        <div class="form-group">
+                            <label for="editCidade">Cidade</label>
+                            <input type="text" class="form-control" id="editCidade" name="cidade">
+                        </div>
+                        <div class="form-group">
+                            <label for="editEstado">Estado</label>
+                            <input type="text" class="form-control" id="editEstado" name="estado">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-danger" onclick="editarDadosUsuario()">Salvar Alterações</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalConfirmacao" tabindex="-1" role="dialog" aria-labelledby="modalConfirmacaoLabel">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="color:#fff;">&times;</span></button>
+                    <h4 class="modal-title" id="modalConfirmacaoLabel" style="color: #ff4444;">Confirmar Exclusão</h4>
+                </div>
+                <div class="modal-body">
+                    <p>Tem certeza de que deseja excluir este membro? Esta ação não poderá ser desfeita.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
+                    <button type="button" class="btn btn-danger" onclick="deletar()">Sim, excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="minhaModal" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-success">Operação realizada com sucesso!</p></div></div></div></div>
+    <div class="modal fade" id="minhaModal2" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-danger">Ocorreu um erro na operação.</p></div></div></div></div>
+    <div class="modal fade" id="minhaModal3" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-warning">Por favor, preencha todos os campos obrigatórios.</p></div></div></div></div>
+
+    <div id="loading" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;">
+        <h3 style="color:#ff4444;">Processando...</h3>
+    </div>
+
     <footer class="site-footer fade-in">
         © 2025 Comunhão Rara - Todos os direitos reservados.<br>
         <small style="color: #ff4444;">
@@ -159,8 +329,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         </small>
     </footer>
     
-    
-<script src="../js/adm.js"></script>
+    <script src="../js/adm.js"></script>
 </body>
 
 </html>

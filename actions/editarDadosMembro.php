@@ -39,9 +39,9 @@ if (!$membro) {
 
 // Carregando dados completos do membro para preencher o formulário (exemplo simplificado)
 // No sistema real, você buscaria todos os campos da tabela membros.
-$stmt = $pdo->prepare("SELECT * FROM membros WHERE id = ?");
-$stmt->execute([$membro->id]);
-$dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
+//$stmt = $pdo->prepare("SELECT * FROM membros WHERE id = ?");
+//$stmt->execute([$membro->id]);
+//$dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
 
 ?>
 <!DOCTYPE html>
@@ -57,40 +57,39 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
 
 <body>
     <div class="container mt-5">
-        <h1 class="h1_2">Olá, <?= htmlspecialchars($dadosMembro['nome']) ?>!</h1>
+        <h1 class="h1_2" id="saudacaoNome">Olá!</h1>
         <p class="text-center">Atualize suas informações abaixo:</p>
 
         <form id="formAtualizar" class="form-section">
-            <input type="hidden" name="id" value="<?= $dadosMembro['id'] ?>">
-            <input type="hidden" name="cpf" value="<?= $dadosMembro['cpf'] ?>">
+            <input type="hidden" name="id" id="inputId">
+            <input type="hidden" name="cpf" id="inputCpf">
             <input type="hidden" name="token_utilizado" value="<?= $token_url ?>">
-
             <div class="form-group">
                 <label>Nome Completo:</label>
-                <input type="text" name="nome" class="form-control" value="<?= htmlspecialchars($dadosMembro['nome']) ?>" required>
+                <input type="text" name="nome" class="form-control" required>
             </div>
 
             <div class="form-group">
                 <label>Data de Nascimento:</label>
-                <input type="text" name="data_nascimento" class="form-control" value="<?= htmlspecialchars($dadosMembro['data_nascimento']) ?>" required>
+                <input type="text" name="data_nascimento" class="form-control" required>
             </div>
 
             <div class="form-group">
                 <label>Gênero:</label>
                 <select name="genero" class="form-control">
-                    <option value="masculino" <?= $dadosMembro['genero'] == 'masculino' ? 'selected' : '' ?>>Masculino</option>
-                    <option value="feminino" <?= $dadosMembro['genero'] == 'feminino' ? 'selected' : '' ?>>Feminino</option>
+                    <option value="masculino">Masculino</option>
+                    <option value="feminino">Feminino</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label>Email:</label>
-                <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($dadosMembro['email']) ?>" required>
+                <input type="email" name="email" class="form-control" required>
             </div>
 
             <div class="form-group">
                 <label>Telefone:</label>
-                <input type="text" name="numero_telefone" class="form-control" value="<?= htmlspecialchars($dadosMembro['numero_telefone']) ?>">
+                <input type="text" name="numero_telefone" class="form-control">
             </div>
 
             <hr>
@@ -98,37 +97,37 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
             <div class="form-row">
                 <div class="col-md-4">
                     <label>CEP:</label>
-                    <input type="text" name="cep" class="form-control" value="<?= htmlspecialchars($dadosMembro['cep']) ?>">
+                    <input type="text" name="cep" class="form-control">
                 </div>
                 <div class="col-md-8">
                     <label>Rua:</label>
-                    <input type="text" name="rua" class="form-control" value="<?= htmlspecialchars($dadosMembro['rua']) ?>">
+                    <input type="text" name="rua" class="form-control">
                 </div>
             </div>
 
             <div class="form-row mt-2">
                 <div class="col-md-4">
                     <label>Bairro:</label>
-                    <input type="text" name="bairro" class="form-control" value="<?= htmlspecialchars($dadosMembro['bairro']) ?>">
+                    <input type="text" name="bairro" class="form-control">
                 </div>
                 <div class="col-md-4">
                     <label>Cidade:</label>
-                    <input type="text" name="cidade" class="form-control" value="<?= htmlspecialchars($dadosMembro['cidade']) ?>">
+                    <input type="text" name="cidade" class="form-control">
                 </div>
                 <div class="col-md-4">
                     <label>Estado:</label>
-                    <input type="text" name="estado" class="form-control" value="<?= htmlspecialchars($dadosMembro['estado']) ?>">
+                    <input type="text" name="estado" class="form-control">
                 </div>
             </div>
 
             <div class="form-row mt-2">
                 <div class="col-md-4">
                     <label>Número:</label>
-                    <input type="text" name="numero" class="form-control" value="<?= htmlspecialchars($dadosMembro['numero']) ?>">
+                    <input type="text" name="numero" class="form-control">
                 </div>
                 <div class="col-md-8">
                     <label>Complemento:</label>
-                    <input type="text" name="complemento" class="form-control" value="<?= htmlspecialchars($dadosMembro['complemento']) ?>">
+                    <input type="text" name="complemento" class="form-control">
                 </div>
             </div>
 
@@ -137,27 +136,26 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
                 <div class="col-md-6">
                     <label>Estado Civil:</label>
                     <select name="estado_civil" class="form-control">
-                        <option value="casado" <?= $dadosMembro['estado_civil'] == 'casado' ? 'selected' : '' ?>>Casado(a)</option>
-                        <option value="solteiro" <?= $dadosMembro['estado_civil'] == 'solteiro' ? 'selected' : '' ?>>Solteiro(a)</option>
-                        <option value="viuvo" <?= $dadosMembro['estado_civil'] == 'viuvo' ? 'selected' : '' ?>>Viúvo(a)</option>
+                        <option value="casado">Casado(a)</option>
+                        <option value="solteiro">Solteiro(a)</option>
+                        <option value="viuvo">Viúvo(a)</option>
                     </select>
                 </div>
                 <div class="col-md-6">
                     <label>Tem filhos?</label>
                     <select name="tem_filhos" class="form-control">
-                        <option value="sim" <?= $dadosMembro['tem_filhos'] == 'sim' ? 'selected' : '' ?>>Sim</option>
-                        <option value="nao" <?= $dadosMembro['tem_filhos'] == 'nao' ? 'selected' : '' ?>>Não</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
                     </select>
                 </div>
-                <div class="col-md-6"><label>Já fez o Avançai?</label>
-                    <select id="avancai" name="avancai" required>
-                        <option value="sim" <?= $dadosMembro['avancai'] == 'sim' ? 'selected' : '' ?>>Sim</option>
-                        <option value="nao" <?= $dadosMembro['avancai'] == 'nao' ? 'selected' : '' ?>>Não</option>
+                <div class="col-md-6">
+                    <label>Já fez o Avançai?</label>
+                    <select id="avancai" name="avancai" class="form-control" required>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
                     </select>
                 </div>
             </div>
-
-
 
             <div class="mt-4 text-center">
                 <button type="submit" class="btn btn-success btn-lg">Finalizar e Salvar Dados</button>
@@ -171,36 +169,53 @@ $dadosMembro = $stmt->fetch(PDO::FETCH_ASSOC);
     <script>
         const cpf = <?php echo json_encode($tokenValidado->cpf); ?>;
         console.log(cpf);
-        
     </script>
-    
+    <script src="../js/jwtCarregaDados.js"></script>
+
     <script>
-        $('#formAtualizar').on('submit', function(e) {
-            e.preventDefault();
-            const dados = $(this).serialize();
+    $('#formAtualizar').on('submit', function(e) {
+        e.preventDefault();
 
-            $.ajax({
-                url: 'salvar_final.php',
-                method: 'POST',
-                data: dados,
-                // dataType: 'json',
-                success: function(res) {
-                    if (res == '3') {
-                        Swal.fire('Sucesso!', 'Seus dados foram salvos e o link de acesso foi desativado.', 'success')
-                            .then(() => {
-                                window.location.href = '../index.php'; // Redireciona para o início
-                            });
-                    } else {
-                        Swal.fire('Erro!', 'Ocorreu um erro ao salvar os dados.', 'error');
-                    }
-                },
-                error: function() {
-                    Swal.fire('Erro!', 'Falha de comunicação com o servidor.', 'error');
+        // 1. Captura o campo da data de nascimento
+        const inputData = $('input[name="data_nascimento"]');
+        const dataPT = inputData.val(); // Ex: "09/01/2012"
+
+        // Guarda a data original em PT-BR para restaurar depois se der erro
+        const dataOriginal = dataPT; 
+
+        // 2. Conversão de PT-BR (DD/MM/AAAA) para EN (AAAA-MM-DD)
+        if (dataPT && dataPT.includes('/')) {
+            const dataEN = dataPT.split('/').reverse().join('-'); // Vira "2012-01-09"
+            inputData.val(dataEN); // Atualiza o input com o formato americano
+        }
+
+        // 3. Agora sim, serializa o formulário com a data já em inglês
+        const dados = $(this).serialize();
+
+        $.ajax({
+            url: 'salvar_final.php',
+            method: 'POST',
+            data: dados,
+            success: function(res) {
+                if (res == '3') {
+                    Swal.fire('Sucesso!', 'Seus dados foram salvos e o link de acesso foi desativado.', 'success')
+                        .then(() => {
+                            window.location.href = '../index.php';
+                        });
+                } else {
+                    Swal.fire('Erro!', 'Ocorreu um erro ao salvar os dados.', 'error');
+                    // Se deu erro no servidor, volta a data para o padrão PT para o usuário não ver o formato quebrado
+                    inputData.val(dataOriginal); 
                 }
-            });
+            },
+            error: function() {
+                Swal.fire('Erro!', 'Falha de comunicação com o servidor.', 'error');
+                // Se falhou a requisição, volta a data para PT
+                inputData.val(dataOriginal); 
+            }
         });
-    </script>
-
+    });
+</script>
 </body>
 
 </html>
