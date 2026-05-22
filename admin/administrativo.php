@@ -228,7 +228,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
     </div>
 
     <div class="action-buttons">
-        <button class="create-btn" onclick="criarCadastro()">Criar Cadastro</button>
+         <a  href="../actions/cadastroMembros.php" target="_blank"><button class="create-btn">Criar Cadastro</button></a>
     </div>
 
     <div class="table-container">
