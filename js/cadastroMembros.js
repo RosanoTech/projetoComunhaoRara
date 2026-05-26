@@ -95,6 +95,13 @@ $(document).ready(function () {
     this.value = v.trim().replace(/-$/, '');
   });
 
+
+
+  document.getElementById('cep').addEventListener('input', function () {
+    this.value = this.value.replace(/[^0-9]/g, '');
+    pesquisacep(this.value);
+});
+
   // CEP
   function pesquisacep(valor) {
     let cep = valor.replace(/[^0-9]/g, '');
