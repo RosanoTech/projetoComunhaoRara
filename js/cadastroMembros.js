@@ -97,7 +97,7 @@ $(document).ready(function () {
 
   // CEP
   function pesquisacep(valor) {
-    let cep = valor.replace(/\D/g, '');
+    let cep = valor.replace(/[^0-9]/g, '');
 
     if (cep.length !== 8) return;
 

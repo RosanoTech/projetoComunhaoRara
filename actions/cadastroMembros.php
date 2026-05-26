@@ -47,7 +47,7 @@
     </select>
 
     <label>CEP:</label>
-    <input type="text" id="cep" name="cep" required />
+    <input type="text" id="cep" name="cep"  oninput="this.value = this.value.replace(/[^0-9]/g, ''); pesquisacep(this.value);" required/>
 
     <label>Rua:</label>
     <input type="text" id="rua" name="rua" />
