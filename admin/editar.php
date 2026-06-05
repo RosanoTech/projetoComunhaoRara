@@ -39,7 +39,7 @@ $numero = $_POST["numero"] ?? null;
 
 $complemento = $_POST["complemento"] ?? null;
 
-$telefone = $_POST["numero_telefone"] ?? null;
+$telefone = $_POST["editTelefone"] ?? null;
 
 $estado_civil = $_POST["estado_civil"] ?? null;
 

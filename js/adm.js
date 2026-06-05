@@ -89,16 +89,15 @@ $(document).ready(function () {
 // ==========================================
 // ⚡ BOTÃO EDITAR
 // ==========================================
+// EVENTO DE CLIQUE NA TABELA
 $('#tabelaMembros').on('click', '.btn-editar', function (e) {
-
   e.stopPropagation();
 
   var id = $(this).data('id');
-
-  idEditar = id;
-
+  idEditar = id; // Mantém a sua variável global se precisar dela em outro lugar
   console.log("Editando ID:", idEditar);
 
+  // Encontra o objeto do membro dentro do seu array de dados
   membroSelecionado = dadosObj.find(m => m.id == id);
 
   if (!membroSelecionado) {
@@ -106,21 +105,55 @@ $('#tabelaMembros').on('click', '.btn-editar', function (e) {
     return;
   }
 
-  // PREENCHE O FORMULÁRIO
-  $.each(membroSelecionado, function (key, valor) {
-
-    if ($("#" + key).length) {
-
-      $("#" + key)
-        .val(valor)
-        .trigger("change");
-    }
-  });
-
   console.log("Membro carregado:", membroSelecionado);
 
-  $("#modalEditar").modal("show");
+  // Chamar a função correta que mapeia os campos novos com prefixo 'edit'
+  abrirModalEditar(membroSelecionado); 
 });
+
+// FUNÇÃO QUE PREENCHE E ABRE A MODAL
+function abrirModalEditar(membro) {
+    // Preenche os campos utilizando as IDs padronizadas com o prefixo 'edit'
+    $("#editId").val(membro.id);
+    $("#editNome").val(membro.nome);
+    $("#editCpf").val(membro.cpf);
+    
+    // Vincula o numero_telefone do banco ao input de telefone da modal
+    $("#editTelefone").val(membro.numero_telefone).trigger("change");
+    
+    $("#editCEP").val(membro.cep);
+    $("#editRua").val(membro.rua);
+    $("#editBairro").val(membro.bairro);
+    $("#editCidade").val(membro.cidade);
+    $("#editEstado").val(membro.estado);
+    
+    // Novos campos padronizados
+    $("#editEmail").val(membro.email);
+    $("#editNumero").val(membro.numero);
+    $("#editComplemento").val(membro.complemento);
+    $("#editEstadoCivil").val(membro.estado_civil);
+    $("#editTemFilhos").val(membro.tem_filhos);
+    $("#editquantos").val(membro.quantos);
+    $("#editAvancai").val(membro.avancai);
+    $("#editGabinete").val(membro.gabinete);
+
+    // TRATAMENTO DA DATA: "1990-05-19 00:00:00" -> "19/05/1990"
+    if (membro.data_nascimento && membro.data_nascimento !== "0000-00-00 00:00:00") {
+        // Separa a data da hora e divide os elementos do ano-mes-dia
+        const partesData = membro.data_nascimento.split(" ")[0].split("-"); 
+        const dataBr = `${partesData[2]}/${partesData[1]}/${partesData[0]}`; // '19/05/1990'
+        $("#editDataNascimento").val(dataBr);
+    } else {
+        $("#editDataNascimento").val("");
+    }
+
+    // Força o gatilho de mudança caso use máscaras ou plugins que dependam disso
+    $(".modal-body input, .modal-body select").trigger("change");
+
+    // Abre a modal na tela
+    $("#modalEditar").modal("show");
+}
+
 
 // ==========================================
 // ⚡ BOTÃO EXCLUIR
@@ -141,7 +174,7 @@ $('#tabelaMembros').on('click', '.btn-excluir', function (e) {
 // ==========================================
 // ✏️ EDITAR MEMBRO
 // ==========================================
-function editarDadosUsuario() {
+/*function editarDadosUsuario() {
 
   const loading = document.getElementById("loading");
 
@@ -206,6 +239,84 @@ function editarDadosUsuario() {
         loading.style.display = "none";
       }
 
+      console.log("STATUS:", status);
+      console.log("ERRO:", error);
+      console.log("RESPOSTA:", xhr.responseText);
+
+      $("#minhaModal2").modal("show");
+    }
+  });
+}*/
+
+function editarDadosUsuario() {
+  const loading = document.getElementById("loading");
+
+  // CORREÇÃO: Pegando os IDs certos da modal de edição
+  const cpf = $("#editCpf").val();
+  const nome = $("#editNome").val();
+  const telefone = $("#editTelefone").val();
+
+  // VALIDAÇÃO
+  if (!cpf || !nome) { // Tirei o telefone da validação estrita porque no seu objeto de teste ele veio vazio ""
+    $("#minhaModal3").modal("show");
+    return;
+  }
+
+  // TRATAMENTO DA DATA PARA O ENVIO: "19/05/1990" -> "1990-05-19"
+  const dataInput = $("#editDataNascimento").val();
+  let dataFormatadaParaEnvio = "";
+  
+  if (dataInput) {
+    const partes = dataInput.split("/");
+    if (partes.length === 3) {
+      dataFormatadaParaEnvio = `${partes[2]}-${partes[1]}-${partes[0]}`; // Formato AAAA-MM-DD
+    }
+  }
+
+  // Serializa o formulário atual
+  // Como o serialize pega o valor atual do input (que está em PT-BR), vamos ajustar a data na string final
+  let dados = $("#form-membros").serialize();
+  
+  if (dataFormatadaParaEnvio) {
+    // Substitui o valor da data_nascimento codificado na URL pelo valor em formato americano
+    dados = dados.replace(/data_nascimento=[^&]*/, "data_nascimento=" + encodeURIComponent(dataFormatadaParaEnvio));
+  }
+
+  console.log("DADOS ENVIADOS JÁ FORMATADOS:", dados);
+
+  if (loading) {
+    loading.style.display = "flex";
+  }
+
+  $.ajax({
+    url: "./editar.php",
+    type: "POST",
+    data: dados,
+    success: function (res) {
+      console.log("RESPOSTA PHP:", res);
+
+      if (loading) {
+        loading.style.display = "none";
+      }
+
+      res = res.toString().trim();
+
+      if (res == '3') {
+        $("#modalEditar").modal("hide");
+        $("#minhaModal").modal("show");
+        
+        if (typeof carregarMembros === "function") {
+            carregarMembros(); // Recarrega a tabela
+        }
+      } else {
+        console.log("Erro retorno PHP:", res);
+        $("#minhaModal2").modal("show");
+      }
+    },
+    error: function (xhr, status, error) {
+      if (loading) {
+        loading.style.display = "none";
+      }
       console.log("STATUS:", status);
       console.log("ERRO:", error);
       console.log("RESPOSTA:", xhr.responseText);

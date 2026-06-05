@@ -246,50 +246,146 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
     </div>
 
     <div class="modal fade" id="modalEditar" tabindex="-1" role="dialog" aria-labelledby="modalEditarLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="color:#fff;">&times;</span></button>
-                    <h4 class="modal-title" id="modalEditarLabel" style="color: #ff4444;">Editar Membro</h4>
-                </div>
-                <form id="form-membros" onsubmit="event.preventDefault(); editarDadosUsuario();">
-                    <div class="modal-body">
-                        <div class="form-group">
-                            <label for="editNome">Nome</label>
-                            <input type="text" class="form-group form-control" id="editNome" name="nome" required>
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="color:#fff;">&times;</span></button>
+                <h4 class="modal-title" id="modalEditarLabel" style="color: #ff4444;">Editar Membro</h4>
+            </div>
+            <form id="form-membros" onsubmit="event.preventDefault(); editarDadosUsuario();">
+                <input type="hidden" id="editId" name="id">
+
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="editNome">Nome</label>
+                        <input type="text" class="form-control" id="editNome" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCpf">CPF</label>
+                        <input type="text" class="form-control" id="editCpf" name="cpf" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTelefone">Telefone</label>
+                        <input type="text" class="form-control" id="editTelefone" name="telefone">
+                    </div>
+                    <div class="form-group">
+                        <label for="editDataNascimento">Data de Nascimento</label>
+                        <input type="text" class="form-control" id="editDataNascimento" name="data_nascimento" placeholder="DD/MM/AAAA">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCEP">CEP</label>
+                        <input type="text" class="form-control" id="editCEP" name="cep">
+                    </div>
+                    <div class="form-group">
+                        <label for="editRua">Rua</label>
+                        <input type="text" class="form-control" id="editRua" name="rua">
+                    </div>
+                    <div class="form-group">
+                        <label for="editBairro">Bairro</label>
+                        <input type="text" class="form-control" id="editBairro" name="bairro">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCidade">Cidade</label>
+                        <input type="text" class="form-control" id="editCidade" name="cidade">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEstado">Estado</label>
+                        <input type="text" class="form-control" id="editEstado" name="estado">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email:</label>
+                        <input type="email" name="email" class="form-control" id="editEmail" required>
+                    </div>
+
+                    <div class="form-row mt-2">
+                        <div class="col-md-4">
+                            <label for="editNumero">Número:</label>
+                            <input type="text" name="numero" class="form-control" id="editNumero" required>
                         </div>
-                        <div class="form-group">
-                            <label for="editCpf">CPF</label>
-                            <input type="text" class="form-control" id="editCpf" name="cpf" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="editTelefone">Telefone</label>
-                            <input type="text" class="form-control" id="editTelefone" name="telefone">
-                        </div>
-                        <div class="form-group">
-                            <label for="editCEP">CEP</label>
-                            <input type="text" class="form-control" id="editCEP" name="cep">
-                        </div>
-                        <div class="form-group">
-                            <label for="editRua">Rua</label>
-                            <input type="text" class="form-control" id="editRua" name="rua">
-                        </div>
-                        <div class="form-group">
-                            <label for="editBairro">Bairro</label>
-                            <input type="text" class="form-control" id="editBairro" name="bairro">
-                        </div>
-                        <div class="form-group">
-                            <label for="editCidade">Cidade</label>
-                            <input type="text" class="form-control" id="editCidade" name="cidade">
-                        </div>
-                        <div class="form-group">
-                            <label for="editEstado">Estado</label>
-                            <input type="text" class="form-control" id="editEstado" name="estado">
+                        <div class="col-md-8">
+                            <label for="editComplemento">Complemento:</label>
+                            <input type="text" name="complemento" class="form-control" id="editComplemento" required>
                         </div>
                     </div>
+
+                    <hr>
+
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <label for="editEstadoCivil">Estado Civil:</label>
+                            <select name="estado_civil" class="form-control" id="editEstadoCivil">
+                                <option value="casado">Casado(a)</option>
+                                <option value="solteiro">Solteiro(a)</option>
+                                <option value="viuvo">Viúvo(a)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="editTemFilhos">Tem filhos?</label>
+                            <select name="tem_filhos" class="form-control" id="editTemFilhos">
+                                <option value="sim">Sim</option>
+                                <option value="sim">Não</option>
+                            </select>
+                        <div class="col-md-4">
+                            <label>Quantos:</label>
+                            <input type="text" name="numero" class="form-control" id="editquantos">
+                        </div>
+
+
+                        </div>
+                        <div class="col-md-6">
+                            <label for="editAvancai">Já fez o Avançai?</label>
+                            <select name="avancai" class="form-control" id="editAvancai" required>
+                                <option value="sim">Sim</option>
+                                <option value="nao">Não</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="editGabinete">Gabinete?</label>
+                            <select name="gabinete" class="form-control" id="editGabinete">
+                                <option value="sim">Sim</option>
+                                <option value="nao">Não</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+            <hr>
+            <div class="form-row">
+                <div class="col-md-6">
+                    <label>Estado Civil:</label>
+                    <select name="estado_civil" class="form-control">
+                        <option id="estado_civil" >Casado(a)</option>
+                        <option id="estado_civil">Solteiro(a)</option>
+                        <option id="estado_civil">Viúvo(a)</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label>Tem filhos?</label>
+                    <select name="tem_filhos" class="form-control">
+                        <option id="tem_filhos">Sim</option>
+                        <option id="tem_filhos">Não</option>
+                    </select>
+                </div>
+                <div class="col-md-6"><label>Já fez o Avançai?</label>
+                    <select id="avancai" name="avancai" required>
+                        <option id="avancai">Sim</option>
+                        <option id="avancai">Não</option>
+                    </select>
+                </div>
+            </div>
+
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-danger" onclick="editarDadosUsuario()">Salvar Alterações</button>
+                        <button type="button" class="btn btn-danger" onclick="editarDadosUsuario()">Salvar Alterações</button>
                     </div>
                 </form>
             </div>
@@ -314,9 +410,63 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         </div>
     </div>
 
-    <div class="modal fade" id="minhaModal" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-success">Operação realizada com sucesso!</p></div></div></div></div>
-    <div class="modal fade" id="minhaModal2" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-danger">Ocorreu um erro na operação.</p></div></div></div></div>
-    <div class="modal fade" id="minhaModal3" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-warning">Por favor, preencha todos os campos obrigatórios.</p></div></div></div></div>
+    <div class="modal fade" id="minhaModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+      <div class="modal-header">
+        <h5 class="modal-title">Cadastro enviado!</h5>
+        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+      </div>
+      <div class="modal-body">
+        Dados salvos com sucesso.
+      </div>
+      <div class="modal-footer">
+        <button class="btn-fechar" data-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ERRO -->
+<div class="modal fade" id="minhaModal2" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal2">
+      <div class="modal-header">
+        <h5 class="modal-title">Erro</h5>
+        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+      </div>
+      <div class="modal-body">
+        Erro ao cadastrar.
+      </div>
+      <div class="modal-footer">
+        <button class="btn-fechar2" data-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAMPOS OBRIGATÓRIOS -->
+<div class="modal fade" id="minhaModal3" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal3">
+      <div class="modal-header">
+        <h5 class="modal-title">Campos obrigatórios</h5>
+        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+      </div>
+      <div class="modal-body">
+        Preencha CPF, Nome e Telefone.
+      </div>
+      <div class="modal-footer">
+        <button class="btn-fechar3" data-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <div class="modal fade" id="" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-success">Operação realizada com sucesso!</p></div></div></div></div>
+    <div class="modal fade" id="" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-danger">Ocorreu um erro na operação.</p></div></div></div></div>
+    <div class="modal fade" id="" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-warning">Por favor, preencha todos os campos obrigatórios.</p></div></div></div></div>
 
     <div id="loading" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;">
         <h3 style="color:#ff4444;">Processando...</h3>

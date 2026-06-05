@@ -222,3 +222,58 @@ if ( empty($cpf) || empty($nome) || empty($datanascimento) || empty($email)
         echo json_encode('2'); // erro ou sem alteração
     }
 }
+
+
+
+
+
+<div class="modal fade" id="modalEditar" tabindex="-1" role="dialog" aria-labelledby="modalEditarLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="color:#fff;">&times;</span></button>
+                    <h4 class="modal-title" id="modalEditarLabel" style="color: #ff4444;">Editar Membro</h4>
+                </div>
+                <form id="form-membros" onsubmit="event.preventDefault(); editarDadosUsuario();">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="editNome">Nome</label>
+                            <input type="text" class="form-group form-control" id="editNome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editCpf">CPF</label>
+                            <input type="text" class="form-control" id="editCpf" name="cpf" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editTelefone">Telefone</label>
+                            <input type="text" class="form-control" id="editTelefone" name="telefone">
+                        </div>
+                        <div class="form-group">
+                            <label for="editCEP">CEP</label>
+                            <input type="text" class="form-control" id="editCEP" name="cep">
+                        </div>
+                        <div class="form-group">
+                            <label for="editRua">Rua</label>
+                            <input type="text" class="form-control" id="editRua" name="rua">
+                        </div>
+                        <div class="form-group">
+                            <label for="editBairro">Bairro</label>
+                            <input type="text" class="form-control" id="editBairro" name="bairro">
+                        </div>
+                        <div class="form-group">
+                            <label for="editCidade">Cidade</label>
+                            <input type="text" class="form-control" id="editCidade" name="cidade">
+                        </div>
+                        <div class="form-group">
+                            <label for="editEstado">Estado</label>
+                            <input type="text" class="form-control" id="editEstado" name="estado">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-danger" onclick="editarDadosUsuario()">Salvar Alterações</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
