@@ -42,6 +42,7 @@ $obrigatorios = [
   'nome' => $nome,
   'cpf' => $cpf,
   'numero_telefone' => $numero_telefone,
+  'email' => $email,
 ];
 
 if ($cep !== '') {

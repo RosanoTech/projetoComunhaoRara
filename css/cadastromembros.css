@@ -319,3 +319,7 @@ input:focus, select:focus {
   font-size: 0.9rem;
   border-top: 2px solid red;
 }
+
+.hidden-input {
+  display: none;
+}

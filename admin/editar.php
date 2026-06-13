@@ -59,7 +59,8 @@ $email = $_POST["email"] ?? null;
 if (
     empty($id) ||
     empty($cpf) ||
-    empty($nome)
+    empty($nome) ||
+    empty($email) ||
 ) {
 
     echo 1;

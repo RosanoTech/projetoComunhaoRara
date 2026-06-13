@@ -66,7 +66,18 @@ class SolicitarEdicaoMembro
             $mail->setFrom('admin@raravgp.com.br', 'Contato - Comunhão Rara');
             $mail->addAddress($membro->email, $membro->nome);
 
-            $link = "http://localhost/projetoComunhãoRara/actions/editarDadosMembro.php?token=" . $jwt;
+            //$link = "http://localhost/projetoComunhãoRara/actions/editarDadosMembro.php?token=" . $jwt;
+            // 1. Verifica se o protocolo é HTTP ou HTTPS
+                $protocolo = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
+
+            // 2. Pega o domínio atual (ex: localhost ou www.seusite.com.br)
+                $dominio = $_SERVER['HTTP_HOST'];
+
+            // 3. Define o caminho do script
+            $caminho = "/projetoComunhaoRara/actions/editarDadosMembro.php";
+
+            // 4. Concatena tudo com o JWT
+            $link = $protocolo . $dominio . $caminho . "?token=" . $jwt;
 
             $mail->isHTML(true);
             $mail->Subject = 'Acesso para Atualização de Cadastro - Comunhão Rara';

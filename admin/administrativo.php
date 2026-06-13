@@ -310,7 +310,8 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
 
                     <hr>
 
-                    <div class="form-row">
+                    <div class="row">
+
                         <div class="col-md-6">
                             <label for="editEstadoCivil">Estado Civil:</label>
                             <select name="estado_civil" class="form-control" id="editEstadoCivil">
@@ -319,19 +320,20 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
                                 <option value="viuvo">Viúvo(a)</option>
                             </select>
                         </div>
+
                         <div class="col-md-6">
                             <label for="editTemFilhos">Tem filhos?</label>
                             <select name="tem_filhos" class="form-control" id="editTemFilhos">
                                 <option value="sim">Sim</option>
-                                <option value="sim">Não</option>
+                                <option value="nao">Não</option>
                             </select>
-                        <div class="col-md-4">
-                            <label>Quantos:</label>
-                            <input type="text" name="numero" class="form-control" id="editquantos">
                         </div>
 
-
+                        <div class="col-md-4" id="divQuantos" style="display:none; margin-top:15px;">
+                            <label for="editquantos">Quantos:</label>
+                            <input type="text" name="quantos" class="form-control" id="editquantos">
                         </div>
+
                         <div class="col-md-6">
                             <label for="editAvancai">Já fez o Avançai?</label>
                             <select name="avancai" class="form-control" id="editAvancai" required>
@@ -339,6 +341,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
                                 <option value="nao">Não</option>
                             </select>
                         </div>
+
                         <div class="col-md-6">
                             <label for="editGabinete">Gabinete?</label>
                             <select name="gabinete" class="form-control" id="editGabinete">
@@ -346,51 +349,19 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
                                 <option value="nao">Não</option>
                             </select>
                         </div>
+
                     </div>
-                </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-danger">Salvar Alterações</button>
+                    <button type="button" class="btn btn-danger" onclick="editarDadosUsuario()">Salvar Alterações</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-            <hr>
-            <div class="form-row">
-                <div class="col-md-6">
-                    <label>Estado Civil:</label>
-                    <select name="estado_civil" class="form-control">
-                        <option id="estado_civil" >Casado(a)</option>
-                        <option id="estado_civil">Solteiro(a)</option>
-                        <option id="estado_civil">Viúvo(a)</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label>Tem filhos?</label>
-                    <select name="tem_filhos" class="form-control">
-                        <option id="tem_filhos">Sim</option>
-                        <option id="tem_filhos">Não</option>
-                    </select>
-                </div>
-                <div class="col-md-6"><label>Já fez o Avançai?</label>
-                    <select id="avancai" name="avancai" required>
-                        <option id="avancai">Sim</option>
-                        <option id="avancai">Não</option>
-                    </select>
-                </div>
-            </div>
-
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                        <button type="button" class="btn btn-danger" onclick="editarDadosUsuario()">Salvar Alterações</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+            
 
     <div class="modal fade" id="modalConfirmacao" tabindex="-1" role="dialog" aria-labelledby="modalConfirmacaoLabel">
         <div class="modal-dialog modal-sm" role="document">

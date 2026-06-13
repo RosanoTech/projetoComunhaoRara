@@ -458,3 +458,20 @@ $(document).ready(function () {
       .replace(/^(\d{5})(\d{3})$/, "$1-$2");
   });
 });
+
+
+
+
+function atualizarFilhos() {
+    if ($('#editTemFilhos').val() === 'sim') {
+        $('#divQuantos').show();
+    } else {
+        $('#divQuantos').hide();
+    }
+}
+
+$('#editTemFilhos').on('change', atualizarFilhos);
+
+$('#modalEditar').on('shown.bs.modal', function () {
+    atualizarFilhos();
+});

@@ -143,10 +143,16 @@ if (!$membro) {
                 </div>
                 <div class="col-md-6">
                     <label>Tem filhos?</label>
-                    <select name="tem_filhos" class="form-control">
+                    <select  name="tem_filhos" class="form-control" id="editTemFilhos">
                         <option value="sim">Sim</option>
                         <option value="nao">Não</option>
                     </select>
+                
+                <div class="col-md-4" id="divQuantos" style="display:none; margin-top:15px;">
+                            <label for="editquantos">Quantos:</label>
+                            <input type="text" name="quantos" class="form-control" id="editquantos">
+                        </div>
+
                 </div>
                 <div class="col-md-6">
                     <label>Já fez o Avançai?</label>
@@ -156,6 +162,17 @@ if (!$membro) {
                     </select>
                 </div>
             </div>
+
+            <div class="col-md-6">
+                            <label for="editGabinete">Gabinete?</label>
+                            <select name="gabinete" class="form-control" id="editGabinete">
+                                <option value="sim">Sim</option>
+                                <option value="nao">Não</option>
+                            </select>
+                        </div>
+
+                    </div>
+
 
             <div class="mt-4 text-center">
                 <button type="submit" class="btn btn-success btn-lg">Finalizar e Salvar Dados</button>
@@ -192,6 +209,8 @@ if (!$membro) {
         // 3. Agora sim, serializa o formulário com a data já em inglês
         const dados = $(this).serialize();
 
+        console.log(dados);
+
         $.ajax({
             url: 'salvar_final.php',
             method: 'POST',
@@ -213,8 +232,21 @@ if (!$membro) {
                 // Se falhou a requisição, volta a data para PT
                 inputData.val(dataOriginal); 
             }
-        });
+        }); 
     });
+
+        function atualizarFilhos() {
+            if ($('#editTemFilhos').val() === 'sim') {
+                $('#divQuantos').show();
+            } else {
+                $('#divQuantos').hide();
+            }
+        }
+
+        $('#editTemFilhos').on('change', atualizarFilhos);
+    
+
+
 </script>
 </body>
 
