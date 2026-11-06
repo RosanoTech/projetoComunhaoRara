@@ -1,3 +1,4 @@
+```php
 <?php
 
 header('Access-Control-Allow-Origin: *');
@@ -246,12 +247,6 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
             color: #ccc;
         }
 
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding: 20px 0;
-        }
-
 /* =====================================
    DASHBOARD
 ===================================== */
@@ -388,46 +383,29 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
 
 }
 
-.site-footer{
-
-    margin-top:70px;
-
-    padding:35px 20px;
-
-    text-align:center;
-
-    border-top:1px solid #333;
-
-    background:#181818;
-
-    color:#9d9d9d;
-
+.site-footer {
+    margin: 70px -20px -20px -20px;
+    padding: 35px 20px;
+    text-align: center;
+    border-top: 1px solid #333;
+    background: #181818;
+    color: #9d9d9d;
 }
 
-.site-footer small{
-
-    display:block;
-
-    margin-top:8px;
-
-    font-size:13px;
-
+.site-footer small {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
 }
 
-.site-footer a{
-
-    color:#ff4444;
-
-    text-decoration:none;
-
-    transition:.3s;
-
+.site-footer a {
+    color: #ff4444;
+    text-decoration: none;
+    transition: .3s;
 }
 
-.site-footer a:hover{
-
-    color:#ff7777;
-
+.site-footer a:hover {
+    color: #ff7777;
 }
 
 
@@ -481,99 +459,6 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         </table>
     </div>
 
-<!-- ===========================
-     DASHBOARD
-=========================== -->
-
-<div class="dashboard">
-
-    <h2>Estatísticas da Igreja</h2>
-
-    <div class="graficos-grid">
-
-        <!-- AVANÇAI -->
-        <div class="grafico-card">
-
-            <canvas id="graficoAvancai"></canvas>
-
-            <div class="legenda-avancai">
-
-                <div class="linha-legenda">
-                    <span>
-                        <span class="bolinha verde"></span>
-                        Sim
-                    </span>
-
-                    <strong id="totalSimAvancai">0 membros</strong>
-                </div>
-
-                <div class="linha-legenda">
-                    <span>
-                        <span class="bolinha vermelha"></span>
-                        Não
-                    </span>
-
-                    <strong id="totalNaoAvancai">0 membros</strong>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- GABINETE -->
-        <div class="grafico-card">
-
-            <canvas id="graficoGabinete"></canvas>
-
-            <div class="legenda-avancai">
-
-                <div class="linha-legenda">
-                    <span>
-                        <span class="bolinha verde"></span>
-                        Sim
-                    </span>
-
-                    <strong id="totalSimGabinete">0 membros</strong>
-                </div>
-
-                <div class="linha-legenda">
-                    <span>
-                        <span class="bolinha vermelha"></span>
-                        Não
-                    </span>
-
-                    <strong id="totalNaoGabinete">0 membros</strong>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- TOTAL DE MEMBROS -->
-        <div class="grafico-card">
-
-            <canvas id="graficoTotalMembros"></canvas>
-
-            <div class="legenda-avancai">
-
-                <div class="linha-legenda">
-
-                    <span>
-                        <span class="bolinha verde"></span>
-                        Total
-                    </span>
-
-                    <strong id="totalMembros">0 membros</strong>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
 
     <div class="modal fade" id="modalEditar" tabindex="-1" role="dialog" aria-labelledby="modalEditarLabel">
     <div class="modal-dialog" role="document">
@@ -738,26 +623,14 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
     </div>
 
     <footer class="site-footer">
-
-    <strong>Comunhão Rara</strong><br>
-
-    © 2025 - Todos os direitos reservados.
-
-    <small>
-
-        Desenvolvido por
-
-        <a href="https://github.com/RosanoTech" target="_blank">
-
-            Gustavo Rosano
-
-        </a>
-
-    </small>
-
-</footer>
+        <strong>Comunhão Rara</strong><br>
+        © 2025 - Todos os direitos reservados.
+        <small>
+            Desenvolvido por
+            <a href="https://github.com/RosanoTech" target="_blank">Gustavo Rosano</a>
+        </small>
+    </footer>
     
     <script src="../js/admConvertidos.js"></script>
 </body>
-
 </html>

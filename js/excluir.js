@@ -1,3 +1,9 @@
+//NÃO SEI PQ ESSA FUNÇÃO EXISTE, SENDO QUE EU JÁ TENHO UMA QUE DELETA, MAS VOU DEIXAR.
+
+
+
+
+
 function deletarDadosUsuario() {
   console.log("Deletar Dados do usuário");      
   console.log('id=' + idEditar);

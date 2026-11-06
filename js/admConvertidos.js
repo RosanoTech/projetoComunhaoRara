@@ -21,45 +21,12 @@ function carregarMembros() {
 
   $.getJSON(obj, { format: "json" })
 
-    .done(function (data) {
+    .done(function (resposta) {
 
-      console.log(data);
+      console.log(resposta);
 
-      dadosObj = data;
-
-      /*criarGraficoDonut({
-        canvasId: "graficoAvancai",
-        titulo: "AVANÇAI",
-        sim: dadosObj.filter(m => m.avancai === "sim").length,
-        nao: dadosObj.filter(m => m.avancai === "nao").length,
-        totalSimId: "totalSimAvancai",
-        totalNaoId: "totalNaoAvancai"
-      });
-
-      criarGraficoDonut({
-        canvasId: "graficoGabinete",
-        titulo: "GABINETE",
-        sim: dadosObj.filter(m => m.gabinete === "sim").length,
-        nao: dadosObj.filter(m => m.gabinete === "nao").length,
-        totalSimId: "totalSimGabinete",
-        totalNaoId: "totalNaoGabinete"
-      });
-
-
-      criarGraficoDonut({
-    canvasId: "graficoTotalMembros",
-    titulo: "TOTAL DE MEMBROS",
-    sim: dadosObj.length,
-    nao: 0,
-    totalSimId: "totalMembros",
-    totalNaoId: null,
-    cores: {
-        sim: "#2ecc71",
-        nao: "#2ecc71"
-    }
-        
-});
-*/
+      // O PHP retorna { status, total, data: [...] }, então usamos resposta.data
+      dadosObj = resposta.data;
 
       if ($.fn.DataTable.isDataTable("#tabelaMembros")) {
         $("#tabelaMembros").DataTable().clear().destroy();
@@ -67,7 +34,7 @@ function carregarMembros() {
 
       t = $("#tabelaMembros").DataTable({
 
-        data: data,
+        data: dadosObj,
         dom: 't',
         paging: false,
         searching: true,
