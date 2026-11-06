@@ -20,7 +20,7 @@ function login() {
 
     success: async function (e) {
       var r = e;
-      console.log(r);
+      //console.log(r);
 
       console.log("entrei no ajax");
       console.log(e);
@@ -43,6 +43,8 @@ function login() {
   })
 
 }
+
+
 
 function setTextoNoAlert(classe, message) {
 

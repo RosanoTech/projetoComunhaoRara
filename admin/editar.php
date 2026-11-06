@@ -43,6 +43,8 @@ $telefone = $_POST["editTelefone"] ?? null;
 
 $estado_civil = $_POST["estado_civil"] ?? null;
 
+$celula = $_POST["celula"] ?? null;
+
 $filhos = $_POST["tem_filhos"] ?? null;
 
 $quantos = $_POST["quantos"] ?? null;
@@ -60,7 +62,7 @@ if (
     empty($id) ||
     empty($cpf) ||
     empty($nome) ||
-    empty($email) ||
+    empty($email)
 ) {
 
     echo 1;
@@ -86,10 +88,12 @@ $sql = "UPDATE membros SET
     complemento=?,
     numero_telefone=?,
     estado_civil=?,
+    celula =?,
     tem_filhos=?,
     quantos=?,
     avancai=?,
     gabinete=?,
+
     email=?
 
 WHERE id=?";
@@ -111,6 +115,7 @@ $ok = $stmt->execute([
     $complemento,
     $telefone,
     $estado_civil,
+    $celula,
     $filhos,
     $quantos,
     $avancai,

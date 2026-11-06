@@ -28,7 +28,7 @@ function deletarDadosUsuario() {
         });
       }
     }
-  ).set('labels', { ok: 'Sim', cancel: 'Não' });
+  ).set('labels', { ok: 'Sim', cancel: 'Não' });x
 
   // Estilização dos botões...
   const header = document.querySelector('.ajs-header');

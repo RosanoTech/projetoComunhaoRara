@@ -53,6 +53,7 @@ if (!$membro) {
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/cadastromembros.css">
+    <link rel="icon" type="image/png" href="../assets/image_logo2.jpeg" />
 </head>
 
 <body>
@@ -140,7 +141,15 @@ if (!$membro) {
                         <option value="solteiro">Solteiro(a)</option>
                         <option value="viuvo">Viúvo(a)</option>
                     </select>
+                    
                 </div>
+                
+                <div class="col-md-6">
+                    <label>Qual é a celula?</label>
+                    <select id="celula" name="celula" class="form-control" required>
+                        <option value="">Carregando...</option>
+                    </select>
+
                 <div class="col-md-6">
                     <label>Tem filhos?</label>
                     <select  name="tem_filhos" class="form-control" id="editTemFilhos">
@@ -148,7 +157,7 @@ if (!$membro) {
                         <option value="nao">Não</option>
                     </select>
                 
-                <div class="col-md-4" id="divQuantos" style="display:none; margin-top:15px;">
+                <div class="col-md-12" id="divQuantos" style="display:none; margin-top:15px;">
                             <label for="editquantos">Quantos:</label>
                             <input type="text" name="quantos" class="form-control" id="editquantos">
                         </div>

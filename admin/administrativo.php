@@ -32,9 +32,13 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
 
     <style>
         * {
@@ -87,6 +91,8 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
             justify-content: center;
             gap: 10px;
             margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
         }
 
         .create-btn {
@@ -96,6 +102,29 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
             border: none;
             border-radius: 6px;
             cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .create-btn:hover {
+            background-color: #5a0f0f;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-sair {
+            background-color: #6c0a0a;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-sair:hover {
+            background-color: #8a0d0d;
         }
 
         /* ======================================================== */
@@ -204,6 +233,197 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
             margin-top: 40px;
             padding: 20px 0;
         }
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.dashboard {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.dashboard h2 {
+    text-align: center;
+    color: #ff4444;
+    margin-bottom: 25px;
+    font-size:38px;
+    font-weight:bold;
+}
+
+.grafico-card{
+
+    background:#1b1b1b;
+
+    border:1px solid #2f2f2f;
+
+    border-radius:12px;
+
+    padding:20px;
+
+    transition:.25s;
+
+    box-shadow:0 6px 20px rgba(0,0,0,.35);
+
+}
+
+.grafico-card:hover{
+
+    transform:translateY(-3px);
+
+    border-color:#ff4444;
+
+    box-shadow:0 8px 25px rgba(255,68,68,.18);
+
+}
+
+
+.grafico-card canvas{
+
+    width:100% !important;
+
+    height:250px !important;
+
+}
+
+.legenda-avancai{
+
+    margin-top:25px;
+
+}
+
+.linha-legenda{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:12px 5px;
+
+    border-bottom:1px solid #333;
+
+    color:#fff;
+
+    font-size:16px;
+
+}
+
+.bolinha{
+
+    width:14px;
+
+    height:14px;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+    margin-right:10px;
+
+}
+
+.verde{
+
+    background:#2ecc71;
+
+}
+
+.vermelha{
+
+    background:#e74c3c;
+
+}
+
+.graficos-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:30px;
+
+    align-items:start;
+
+}
+
+@media (max-width:768px){
+
+    .graficos-grid{
+
+        grid-template-columns:1fr;
+
+        gap:20px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .grafico-card canvas{
+
+        height:200px !important;
+
+    }
+
+}
+
+.site-footer{
+
+    margin-top:70px;
+
+    padding:35px 20px;
+
+    text-align:center;
+
+    border-top:1px solid #333;
+
+    background:#181818;
+
+    color:#9d9d9d;
+
+}
+
+.site-footer small{
+
+    display:block;
+
+    margin-top:8px;
+
+    font-size:13px;
+
+}
+
+.site-footer a{
+
+    color:#ff4444;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.site-footer a:hover{
+
+    color:#ff7777;
+
+}
+
+
+.dashboard h2{
+
+    font-size:34px;
+
+    margin-bottom:35px;
+
+    letter-spacing:1px;
+
+}
+
+
     </style>
 </head>
 
@@ -217,10 +437,6 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
 
     <h1>Olá <?php echo htmlspecialchars($_SESSION['nome']); ?>!</h1>
 
-    <a href="sair.php">
-        <button class="create-btn">Sair</button>
-    </a>
-
     <div class="top-bar">
         <div class="search-bar">
             <input type="text" id="searchInput" placeholder="Pesquisar...">
@@ -228,7 +444,10 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
     </div>
 
     <div class="action-buttons">
-         <a  href="../actions/cadastroMembros.php" target="_blank"><button class="create-btn">Criar Cadastro</button></a>
+        <a href="../actions/cadastroMembros.php" target="_blank"><button class="create-btn">Criar Cadastro</button></a>
+        <a href="../admin/listagemConvertidos.php" class="create-btn">Tabela dos Convertidos</a>
+        <button class="create-btn" onclick="gerarPDF()">Criar PDF</button>
+        <a href="sair.php"><button class="btn-sair">Sair</button></a>
     </div>
 
     <div class="table-container">
@@ -244,6 +463,100 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
             <tbody></tbody>
         </table>
     </div>
+
+<!-- ===========================
+     DASHBOARD
+=========================== -->
+
+<div class="dashboard">
+
+    <h2>Estatísticas da Igreja</h2>
+
+    <div class="graficos-grid">
+
+        <!-- AVANÇAI -->
+        <div class="grafico-card">
+
+            <canvas id="graficoAvancai"></canvas>
+
+            <div class="legenda-avancai">
+
+                <div class="linha-legenda">
+                    <span>
+                        <span class="bolinha verde"></span>
+                        Sim
+                    </span>
+
+                    <strong id="totalSimAvancai">0 membros</strong>
+                </div>
+
+                <div class="linha-legenda">
+                    <span>
+                        <span class="bolinha vermelha"></span>
+                        Não
+                    </span>
+
+                    <strong id="totalNaoAvancai">0 membros</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- GABINETE -->
+        <div class="grafico-card">
+
+            <canvas id="graficoGabinete"></canvas>
+
+            <div class="legenda-avancai">
+
+                <div class="linha-legenda">
+                    <span>
+                        <span class="bolinha verde"></span>
+                        Sim
+                    </span>
+
+                    <strong id="totalSimGabinete">0 membros</strong>
+                </div>
+
+                <div class="linha-legenda">
+                    <span>
+                        <span class="bolinha vermelha"></span>
+                        Não
+                    </span>
+
+                    <strong id="totalNaoGabinete">0 membros</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL DE MEMBROS -->
+        <div class="grafico-card">
+
+            <canvas id="graficoTotalMembros"></canvas>
+
+            <div class="legenda-avancai">
+
+                <div class="linha-legenda">
+
+                    <span>
+                        <span class="bolinha verde"></span>
+                        Total
+                    </span>
+
+                    <strong id="totalMembros">0 membros</strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
     <div class="modal fade" id="modalEditar" tabindex="-1" role="dialog" aria-labelledby="modalEditarLabel">
     <div class="modal-dialog" role="document">
@@ -329,7 +642,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
                             </select>
                         </div>
 
-                        <div class="col-md-4" id="divQuantos" style="display:none; margin-top:15px;">
+                        <div class="col-md-12" id="divQuantos" style="display:none; margin-top:15px;">
                             <label for="editquantos">Quantos:</label>
                             <input type="text" name="quantos" class="form-control" id="editquantos">
                         </div>
@@ -350,12 +663,27 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
                             </select>
                         </div>
 
+                        <div class="col-md-12">
+                            <label for="editcelula">Qual celula?</label>
+                            <select name="celula" class="form-control" id="editcelula" required>
+                                <option value="">Carregando...</option>
+                        </select>
+                        </div>
+                    
                     </div>
 
+                </div> <!-- FECHA O MODAL-BODY -->
+
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                    <button type="button" class="btn btn-danger" onclick="editarDadosUsuario()">Salvar Alterações</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="button" class="btn btn-danger" onclick="editarDadosUsuario()">
+                        Salvar Alterações
+                    </button>
                 </div>
+
             </form>
         </div>
     </div>
@@ -435,20 +763,30 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
 </div>
 
 
-    <div class="modal fade" id="" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-success">Operação realizada com sucesso!</p></div></div></div></div>
-    <div class="modal fade" id="" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-danger">Ocorreu um erro na operação.</p></div></div></div></div>
-    <div class="modal fade" id="" tabindex="-1" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><p class="text-warning">Por favor, preencha todos os campos obrigatórios.</p></div></div></div></div>
-
+    
     <div id="loading" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;">
         <h3 style="color:#ff4444;">Processando...</h3>
     </div>
 
-    <footer class="site-footer fade-in">
-        © 2025 Comunhão Rara - Todos os direitos reservados.<br>
-        <small style="color: #ff4444;">
-            Desenvolvido por <a href="https://github.com/RosanoTech" target="_blank" style="color: #ff7777; text-decoration: none;">Gustavo Rosano</a>
-        </small>
-    </footer>
+    <footer class="site-footer">
+
+    <strong>Comunhão Rara</strong><br>
+
+    © 2025 - Todos os direitos reservados.
+
+    <small>
+
+        Desenvolvido por
+
+        <a href="https://github.com/RosanoTech" target="_blank">
+
+            Gustavo Rosano
+
+        </a>
+
+    </small>
+
+</footer>
     
     <script src="../js/adm.js"></script>
 </body>

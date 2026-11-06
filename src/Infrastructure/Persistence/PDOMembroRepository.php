@@ -42,10 +42,12 @@ class PDOMembroRepository implements MembroRepositoryInterface {
             complemento = ?,
             numero_telefone = ?,
             estado_civil = ?,
+            celula = ?,
             tem_filhos = ?,
             quantos = ?,
             avancai = ?,
             gabinete = ?
+
         WHERE id = ?";
 
         $stmt = $this->pdo->prepare($sql);
@@ -63,6 +65,7 @@ class PDOMembroRepository implements MembroRepositoryInterface {
             $dados['complemento'],
             $dados['numero_telefone'],
             $dados['estado_civil'],
+            $dados['celula'],
             $dados['tem_filhos'],
             $dados['quantos'],
             $dados['avancai'],

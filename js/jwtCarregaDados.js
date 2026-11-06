@@ -51,6 +51,7 @@ function carregaDados() {
                 $('select[name="estado_civil"]').val(membro.estado_civil);
                 $('select[name="tem_filhos"]').val(membro.tem_filhos);
                 $('select[name="avancai"]').val(membro.avancai);
+                carregarCelulasMembro(membro.celula);
             }
 
             if (e == '2') {
@@ -68,3 +69,50 @@ $(document).ready(function () {
         carregaDados();
     }
 });
+
+
+function carregarCelulasMembro(celulaAtual) {
+
+    $.ajax({
+        url: '../actions/carregaCelula.php',
+        type: 'GET',
+        dataType: 'json',
+
+        success: function(celulas) {
+
+            const select = $('#celula');
+
+            select.empty();
+
+            select.append(
+                '<option value="">Selecione a célula</option>'
+            );
+
+            celulas.forEach(function(celula) {
+
+                const selected =
+                    String(celula.id) === String(celulaAtual)
+                        ? 'selected'
+                        : '';
+
+                select.append(`
+                    <option value="${celula.id}" ${selected}>
+                        ${celula.nome}
+                    </option>
+                `);
+            });
+        },
+
+        error: function(xhr, status, error) {
+
+            console.error(
+                'Erro ao carregar células:',
+                error
+            );
+
+            $('#celula').html(
+                '<option value="">Erro ao carregar células</option>'
+            );
+        }
+    });
+}

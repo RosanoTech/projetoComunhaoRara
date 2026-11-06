@@ -1,13 +1,12 @@
 <?php
 ?>
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Igreja Comunhão Rara</title>
-  <link rel="icon" type="image/jpeg" href="assets/image_logo2.icon" />
+  <link rel="icon" type="image/jpeg" href="assets/image_logo2.jpeg"/>
   <link rel="stylesheet" href="css/style.css">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
 </head>

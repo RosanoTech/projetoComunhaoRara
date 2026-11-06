@@ -1,37 +1,54 @@
 <?php
-header('Character-Encoding: utf-8');
-// Conexão com o banco (ajuste conforme seu ambiente)
 
+header('Content-Type: application/json; charset=utf-8');
+
+// Conexão com o banco
 include_once '../config/conexao.php';
 
-if(!isset($pdo)){
-    die(json_encode(['status' => 'error', 'message' => 'Erro: Conexão com o banco de dados não estabelecida.']));
+// Verifica se a conexão existe
+if (!isset($pdo)) {
+    die(json_encode([
+        'status' => 'error',
+        'message' => 'Erro: Conexão com o banco de dados não estabelecida.'
+    ]));
+}
+
+try {
+
+    $sql = "
+    SELECT 
+        m.*,
+        c.nome AS nome_celula
+    FROM membros AS m
+    INNER JOIN celula AS c
+        ON m.celula = c.id
+";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+
+    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    if (count($result) > 0) {
+
+        echo json_encode(
+            $result,
+            JSON_UNESCAPED_UNICODE
+        );
+
+    } else {
+
+        echo json_encode([]);
+
+    }
+
+} catch (PDOException $e) {
+
+    echo json_encode([
+        'status' => 'error',
+        'message' => $e->getMessage()
+    ]);
 
 }
 
-$sql = 'SELECT * FROM membros';
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute();
-      
-        $result = $stmt->fetchAll();
-        
-    if (count($result)) {
-        foreach($result as $row) {
-            //print_r($row);
-            $rows[] = $row;
-        }
-        
-        $json = json_encode($rows,  JSON_UNESCAPED_UNICODE, JSON_FORCE_OBJECT); 
-        echo $json;
-       // echo json_encode($rows,  JSON_UNESCAPED_UNICODE, JSON_FORCE_OBJECT); 
-    } else {
-        $rows =
-'';
-        echo json_encode($rows); 
-    } 
-//} else {
- //   echo '4'; // Método não permitido
-//}
-
 ?>
-

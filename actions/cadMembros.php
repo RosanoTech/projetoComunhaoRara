@@ -29,6 +29,7 @@ $cidade          = limpar('cidade');
 $estado          = limpar('estado');
 $complemento     = limpar('complemento');
 $estado_civil    = limpar('estado_civil');
+$celula          = limpar('celula');
 $tem_filhos      = limpar('tem_filhos');
 $quantos         = limpar('quantos');
 $avancai         = limpar('avancai');
@@ -43,6 +44,7 @@ $obrigatorios = [
   'cpf' => $cpf,
   'numero_telefone' => $numero_telefone,
   'email' => $email,
+  'celula' => $celula
 ];
 
 if ($cep !== '') {
@@ -96,10 +98,10 @@ try {
     // Prepara a query SQL
     $sql = "INSERT INTO membros (
         nome, data_nascimento, cpf, genero, cep, rua, bairro, cidade, estado,
-        numero, complemento, estado_civil, tem_filhos, quantos, avancai, gabinete, email, numero_telefone
+        numero, complemento, estado_civil, celula , tem_filhos, quantos, avancai, gabinete, email, numero_telefone
     ) VALUES (
         :nome, :data_nascimento, :cpf, :genero, :cep, :rua, :bairro, :cidade, :estado,
-        :numero, :complemento, :estado_civil, :tem_filhos, :quantos, :avancai, :gabinete, :email, :numero_telefone
+        :numero, :complemento, :estado_civil, :celula , :tem_filhos, :quantos, :avancai, :gabinete, :email, :numero_telefone
     )";
 
     $stmt = $pdo->prepare($sql);
@@ -117,6 +119,7 @@ try {
     $stmt->bindParam(':numero', $numero);
     $stmt->bindParam(':complemento', $complemento);
     $stmt->bindParam(':estado_civil', $estado_civil);
+    $stmt->bindParam(':celula', $celula);
     $stmt->bindParam(':tem_filhos', $tem_filhos);
     $stmt->bindParam(':quantos', $quantos);
     $stmt->bindParam(':avancai', $avancai);

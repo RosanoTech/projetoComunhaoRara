@@ -1,9 +1,9 @@
 <?php
-$hash = password_hash("12345678", PASSWORD_DEFAULT);
+$hash = password_hash("R@ra_ADM8anos", PASSWORD_DEFAULT);
 
 echo $hash .'<br>';
 
-if(password_verify('12345678',$hash)) {
+if(password_verify('R@ra_ADM8anos',$hash)) {
     echo 'Sua senha é valida!';
 
 }else{

@@ -31,23 +31,45 @@ function mostrarModalCpfDuplicado() {
 }
 
 // =========================================================
-// FOCO / ACESSIBILIDADE (Bootstrap Modal)
+// FUNÇÃO PARA VERIFICAR CPF EM TEMPO REAL
 // =========================================================
 
-let ultimoFoco = null;
-
-$(document).on('show.bs.modal', '.modal', function () {
-  ultimoFoco = document.activeElement;
-});
-
-$(document).on('hidden.bs.modal', '.modal', function () {
-  if (document.activeElement) {
-    document.activeElement.blur();
+function verificarCpfDuplicidade(cpf) {
+  // Remove formatação para enviar apenas números
+  const cpfLimpo = cpf.replace(/\D/g, '');
+  
+  // Se o CPF tiver menos de 11 dígitos, não faz a verificação
+  if (cpfLimpo.length < 11) {
+    return;
   }
-  if (ultimoFoco) {
-    ultimoFoco.focus();
-  }
-});
+
+  $.ajax({
+    url: 'verificaDuplicidadeCadMembros.php',
+    method: 'POST',
+    data: { cpf: cpfLimpo },
+    timeout: 15000,
+    success: function (resposta) {
+      resposta = resposta.toString().trim();
+      
+      // Se o CPF já existe (resposta '3'), mostra a modal
+      if (resposta === '3') {
+        // Verifica se a modal já está aberta para não abrir várias vezes
+        if (!$('#mostrarModalCpfDuplicado').hasClass('show')) {
+          mostrarModalCpfDuplicado();
+        }
+      }
+    },
+    error: function () {
+      // Em caso de erro na verificação, não faz nada para não atrapalhar o usuário
+      console.log('Erro ao verificar CPF');
+    }
+  });
+}
+
+// Versão com debounce para não fazer muitas requisições
+const verificarCpfDebounced = debounce(function(cpf) {
+  verificarCpfDuplicidade(cpf);
+}, 500); // Aguarda 500ms após a digitação parar
 
 // =========================================================
 // DOCUMENT READY
@@ -55,11 +77,25 @@ $(document).on('hidden.bs.modal', '.modal', function () {
 
 $(document).ready(function () {
   let ultimoCpfVerificado = "";
-  //flatpickr('#data_nascimento', {
-   // dateFormat: 'd/m/Y',
-   // locale: 'pt',
-   // allowInput: true,
-  //});
+   
+  // ====================== DATA DE NASCIMENTO ======================
+  $('#data_nascimento').on('input keyup keypress change', function () {
+    let valor = this.value.replace(/\D/g, '');
+
+    if (valor.length > 8) {
+      valor = valor.substring(0, 8);
+    }
+
+    let formatado = '';
+    if (valor.length > 0) formatado += valor.substring(0, 2);
+    if (valor.length > 2) formatado += '/' + valor.substring(2, 4);
+    if (valor.length > 4) formatado += '/' + valor.substring(4, 8);
+
+    if (this.value !== formatado) {
+      this.value = formatado;
+    }
+  });
+  // ================================================================
 
   function atualizarFilhos() {
     $('#quantos-filhos-div').toggle($('#tem_filhos').val() === 'sim');
@@ -68,7 +104,19 @@ $(document).ready(function () {
   atualizarFilhos();
   $('#tem_filhos').on('change', atualizarFilhos);
 
-  // CPF
+  // ================================================================
+  // CPF - VERIFICAÇÃO EM TEMPO REAL
+  // ================================================================
+  
+  // Opção 1: Verificar quando o usuário terminar de digitar (sair do campo)
+  $('#cpf').on('blur', function () {
+    const cpf = $(this).val();
+    if (cpf.replace(/\D/g, '').length === 11) {
+      verificarCpfDuplicidade(cpf);
+    }
+  });
+
+  // Opção 2: Verificar enquanto digita (com debounce para não sobrecarregar)
   $('#cpf').on('input', function () {
     let v = this.value.replace(/\D/g, '');
     if (v.length > 11) v = v.slice(0, 11);
@@ -79,7 +127,14 @@ $(document).ready(function () {
       .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
 
     this.value = v;
+    
+    // Verifica se o CPF está completo (11 dígitos)
+    const cpfLimpo = v.replace(/\D/g, '');
+    if (cpfLimpo.length === 11) {
+      verificarCpfDebounced(cpfLimpo);
+    }
   });
+  // ================================================================
 
   // Telefone
   $('#numero_telefone').on('input', function () {
@@ -95,17 +150,14 @@ $(document).ready(function () {
     this.value = v.trim().replace(/-$/, '');
   });
 
-
-
+  // CEP
   document.getElementById('cep').addEventListener('input', function () {
     this.value = this.value.replace(/[^0-9]/g, '');
     pesquisacep(this.value);
-});
+  });
 
-  // CEP
   function pesquisacep(valor) {
     let cep = valor.replace(/[^0-9]/g, '');
-
     if (cep.length !== 8) return;
 
     $.getJSON(`https://viacep.com.br/ws/${cep}/json/`)
@@ -114,7 +166,6 @@ $(document).ready(function () {
           mostrarModalErroGenerico();
           return;
         }
-
         $('#rua').val(dados.logradouro || '');
         $('#bairro').val(dados.bairro || '');
         $('#cidade').val(dados.localidade || '');
@@ -145,9 +196,7 @@ $(document).ready(function () {
       data: { cpf: cpf },
       dataType: 'json',
       success: function (resposta) {
-        console.log(resposta);
         if (resposta.status === 'success') {
-          // Fecha o modal atual e mostra uma mensagem de sucesso
           modalCpf.modal('hide');
           Swal.fire({
             icon: 'success',
@@ -175,10 +224,37 @@ $(document).ready(function () {
       }
     });
   });
+  // Carrega celula
+  $(function () {
+    const $select = $('#celula');
+    $select.html('<option value="">Carregando...</option>');
+
+    $.ajax({
+        url: 'carregaCelula.php',
+        type: 'GET',
+        dataType: 'json',
+        success: function (celulas) {
+            $select.html('<option value="">Selecione uma célula</option>');
+            $.each(celulas, function (i, celula) {
+                $select.append(
+                    $('<option>', {
+                        value: celula.id,
+                        text: celula.nome
+                    })
+                );
+            });
+        },
+        error: function (xhr, status, error) {
+            console.error('Erro:', error);
+            $select.html('<option value="">Erro ao carregar células</option>');
+        }
+    });
+});
+
 });
 
 // =========================================================
-// SALVAR MEMBRO (CORRIGIDO)
+// SALVAR MEMBRO 
 // =========================================================
 
 function salvarMembro(dados) {
@@ -191,57 +267,35 @@ function salvarMembro(dados) {
     data: $.param(dados),
     dataType: 'json',
     timeout: 15000,
-
     success: function (resposta) {
-
-
       if (!resposta || !resposta.status) {
         mostrarModalErroGenerico();
         return;
       }
-
       if (resposta.status === 'success') {
         mostrarModalSucesso();
         $('#form-membros')[0].reset();
         return;
       }
-
-      // Erros tratados pelo backend
       switch (resposta.code) {
-        case 3:
-          mostrarModalCamposObrigatorios();
-          break;
-
-        case 4:
-        case 5:
-        case 2:
-        default:
-          mostrarModalErroGenerico();
-          break;
+        case 3: mostrarModalCamposObrigatorios(); break;
+        default: mostrarModalErroGenerico(); break;
       }
     },
-
     error: function () {
       mostrarModalErroGenerico();
     },
-
     complete: function () {
       botao.prop('disabled', false).text('Enviar Cadastro');
     }
   });
 }
 
-
-// =========================================================
-// FUNÇÃO SALVAR (PRINCIPAL)
-// =========================================================
-
 function salvar() {
   const botao = $('.botao-gradiente');
 
   let dataDigitada = $('#data_nascimento').val();
-  let dataFormatada = moment(dataDigitada, 'DD/MM/YYYY', true)
-    .format('YYYY-MM-DD');
+  let dataFormatada = moment(dataDigitada, 'DD/MM/YYYY', true).format('YYYY-MM-DD');
 
   if (!moment(dataFormatada, 'YYYY-MM-DD', true).isValid()) {
     alert('Data inválida.');
@@ -249,15 +303,12 @@ function salvar() {
   }
 
   let dados = $('#form-membros').serializeArray();
-  dados = dados.map(item =>
-    item.name === 'data_nascimento'
-      ? { name: 'data_nascimento', value: dataFormatada }
-      : item
+  dados = dados.map(item => 
+    item.name === 'data_nascimento' ? { name: 'data_nascimento', value: dataFormatada } : item
   );
 
   const camposObrigatorios = ['cpf', 'nome', 'numero_telefone'];
-
-  let camposVazios = dados.filter(item =>
+  let camposVazios = dados.filter(item => 
     camposObrigatorios.includes(item.name) && item.value.trim() === ''
   );
 
@@ -268,6 +319,7 @@ function salvar() {
 
   const campoCpf = $('#cpf').val().replace(/\D/g, '');
 
+  // Verifica novamente se o CPF é duplicado antes de salvar
   botao.prop('disabled', true).text('Enviando...');
 
   $.ajax({
@@ -275,25 +327,20 @@ function salvar() {
     method: 'POST',
     data: { cpf: campoCpf },
     timeout: 15000,
-
     success: function (resposta) {
       resposta = resposta.toString().trim();
-
       if (resposta === '3') {
         mostrarModalCpfDuplicado();
         botao.prop('disabled', false).text('Enviar Cadastro');
         return;
       }
-
       if (resposta === '2') {
         salvarMembro(dados);
         return;
       }
-
       mostrarModalErroGenerico();
       botao.prop('disabled', false).text('Enviar Cadastro');
     },
-
     error: function () {
       mostrarModalErroGenerico();
       botao.prop('disabled', false).text('Enviar Cadastro');
@@ -301,49 +348,9 @@ function salvar() {
   });
 }
 
-// =========================================================
-// REGRAS DOS INPUTS
-// =========================================================
-
-function aplicarRegrasInputs() {
+// Regras adicionais
+window.addEventListener('DOMContentLoaded', function() {
   $('#nome, #cidade, #estado').on('input', function () {
     this.value = this.value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s]/g, '');
   });
-
-  $('#cpf, #numero_telefone').on('input', function () {
-    this.value = this.value.replace(/[^0-9]/g, '');
-  });
-}
-
-window.addEventListener('DOMContentLoaded', aplicarRegrasInputs);
-
-// CPF
-$('#cpf').on('input', function () {
-  let raw = this.value.replace(/\D/g, '');
-  let v = raw;
-  if (v.length > 11) v = v.slice(0, 11);
-
-  v = v
-    .replace(/(\d{3})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-
-  this.value = v;
-
-  // Verificação automática ao preencher tudo
-  // if (raw.length === 11 && raw !== ultimoCpfVerificado) {
-  if (raw.length === 11) {
-    ultimoCpfVerificado = raw;
-
-    $.ajax({
-      url: 'verificaDuplicidadeCadMembros.php',
-      method: 'POST',
-      data: { cpf: raw },
-      success: function (resposta) {
-        if (resposta.toString().trim() === '3') {
-          mostrarModalCpfDuplicado();
-        }
-      }
-    });
-  }
-})
+});

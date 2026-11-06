@@ -22,7 +22,7 @@ $dados = $_POST;
 $token_velho = $dados['token_utilizado'] ?? '';
 
 if (!$token_velho) {
-    echo '2';
+    echo '1';
     exit;
 }
 
@@ -40,7 +40,7 @@ try {
     echo $resultado ? '3' : '2';
 } catch (Exception $e) {
     ob_clean();
-    echo '2';
+    echo '4';
 }
 
 // Fecha o buffer e envia apenas o que restou (o número)

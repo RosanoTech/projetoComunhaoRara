@@ -7,7 +7,7 @@
 
   <link rel="icon" type="image/png" href="assets/image_logo2.jpeg"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../css/cadastromembros.css"/>
+  <link rel="stylesheet" href="../css/cadastromembros.css"/> 
 
   <!-- Flatpickr para data -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
@@ -76,13 +76,21 @@
       <!-- Adicione mais opções conforme necessário -->
     </select>
 
+     <label>Qual é a celula?</label>
+            <select id="celula" name="celula" required>
+                <option value="SaoRoque">São Roque</option>
+                <option value="vpg">Vargem Grande Paulista</option>
+                <option value="jundiai">Jundiaí</option>
+                <option value="goias">Goias</option>
+            </select>
+
     <label>Tem filhos?</label>
     <select id="tem_filhos" name="tem_filhos">
       <option value="sim">Sim</option>
       <option value="nao">Não</option>
     </select>
 
-    <div id="quantos-filhos-div" style="display: none;">
+    <div id="quantos-filhos-div" style="display: none;" class="col-md-12">
       <label>Quantos filhos?</label>
       <input type="number" id="quantos" name="quantos" value="" min="0" />
     </div>
