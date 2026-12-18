@@ -445,6 +445,8 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
 
     <div class="action-buttons">
         <a href="../actions/cadastroMembros.php" target="_blank"><button class="create-btn">Criar Cadastro</button></a>
+        <a href="../actions/criarLogin.php" target="_blank"><button class="create-btn">Criar Login</button></a>
+        <a href="../actions/listagemLogin.php" target="_blank"><button class="create-btn">Listar Login</button></a>
         <a href="../admin/listagemConvertidos.php" class="create-btn">Tabela dos Convertidos</a>
         <button class="create-btn" onclick="gerarPDF()">Criar PDF</button>
         <a href="sair.php"><button class="btn-sair">Sair</button></a>
