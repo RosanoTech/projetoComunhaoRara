@@ -33,7 +33,6 @@ Sistema administrativo da Igreja Comunhão Rara desenvolvido por Gustavo Rosano.
 | **login.php**               | Tela de login dos administradores. |
 | **cadastroMembros.php**     | Formulário público de cadastro de membros. |
 | **editarMembro.php**        | Formulário de edição (versão que carrega dados via PHP). |
-| **index2.php**              | Redireciona automaticamente para o cadastro. |
 
 ### 3. Processamento no Servidor (PHP)
 | Arquivo                        | O que faz |

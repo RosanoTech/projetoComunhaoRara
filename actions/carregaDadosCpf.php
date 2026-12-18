@@ -21,12 +21,7 @@ if (!$membro) {
   die("Membro não encontrado");
 }
 
-/* =========================
-   ATUALIZAÇÃO
-   ========================= */
 
-   //Depois do metodo POST, fazer as variaveis php, pq vai vim do JS.
-   // Fazer o Ajax, para chegar aqui. e devolver os dados carregados para o JS e carregar eles na tela editarMembro.php
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
