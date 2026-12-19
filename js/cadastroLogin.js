@@ -1,38 +1,47 @@
-//Carrega perfil.
-$(function () {
-    const $select = $('#perfil');
-    // Força a cor preta no próprio select
-    $select.css('color', '#000'); 
-    
-    $select.html('<option value="" style="color:#000;">Carregando...</option>');
+// =========================================================
+// CARREGA PERFIL
+// =========================================================
 
-    $.ajax({
-        url: 'carregaPerfil.php',
-        type: 'POST',
-        dataType: 'json',
-        success: function (perfis) {
-            $select.html('<option value="" style="color:#000;">Selecione um perfil</option>');
-            $.each(perfis, function (i, perfil) {
-                let nome = perfil.perfil_nome;
-                $select.append(
-                    // Definindo cor e fundo para garantir que apareça preto
-                    $('<option>', {
-                        value: perfil.id,
-                        text: nome.toUpperCase(),
-                        style: 'color: #000; background-color: #fff;' 
-                    })
-                );
-            });
-        },
-        error: function (xhr, status, error) {
-            console.error('Erro:', error);
-            $select.html('<option value="" style="color:#000;">Erro ao carregar perfis</option>');
-        }
-    });
+$(function () {
+  const $select = $('#perfil');
+
+  // Força a cor preta no próprio select
+  $select.css('color', '#000');
+
+  $select.html('<option value="" style="color:#000;">Carregando...</option>');
+
+  $.ajax({
+    url: 'carregaPerfil.php',
+    type: 'POST',
+    dataType: 'json',
+
+    success: function (perfis) {
+      $select.html('<option value="" style="color:#000;">Selecione um perfil</option>');
+
+      $.each(perfis, function (i, perfil) {
+        let nome = perfil.perfil_nome;
+
+        $select.append(
+          // Definindo cor e fundo para garantir que apareça preto
+          $('<option>', {
+            value: perfil.id,
+            text: nome.toUpperCase(),
+            style: 'color: #000; background-color: #fff;'
+          })
+        );
+      });
+    },
+
+    error: function (xhr, status, error) {
+      console.error('Erro:', error);
+      $select.html('<option value="" style="color:#000;">Erro ao carregar perfis</option>');
+    }
+  });
 });
 
-
-//Função mostrar modal
+// =========================================================
+// FUNÇÕES MOSTRAR MODAL
+// =========================================================
 
 function mostrarModal(idModal) {
   $(idModal).modal('show');
@@ -54,10 +63,10 @@ function mostrarModalCpfDuplicado() {
   mostrarModal('#mostrarModalCpfDuplicado');
 }
 
+// =========================================================
+// SALVAR NA TABELA LOGIN
+// =========================================================
 
-
-
-//Função Salvar na tabela login
 function salvarPerfil() {
   const botao = $('.botao-gradiente');
 
@@ -98,6 +107,7 @@ function salvarPerfil() {
     data: $.param(dados),
     dataType: 'json',
     timeout: 15000,
+
     success: function (resposta) {
       if (!resposta || !resposta.status) {
         mostrarModalErroGenerico();
@@ -119,21 +129,24 @@ function salvarPerfil() {
           break;
       }
     },
+
     error: function () {
       mostrarModalErroGenerico();
     },
+
     complete: function () {
       botao.prop('disabled', false).text('Enviar Cadastro');
     }
   });
 }
 
-// Regras adicionais
+// =========================================================
+// REGRAS ADICIONAIS
+// =========================================================
+
 window.addEventListener('DOMContentLoaded', function () {
   // CPF: bloqueia letras e caracteres inválidos já na digitação
   $('#cpf').on('input', function () {
     this.value = this.value.replace(/[^0-9.-]/g, '');
   });
-});    
-
-
+});

@@ -125,7 +125,7 @@
             <h2>Login</h2>
             <form id="form-login" method="POST">
               <div class="form-group">
-                <label for="username">Email:</label>
+                <label for="username">CPF:</label>
                 <input type="text" id="username" name="username" placeholder="Digite seu usuário" required />
               </div>
               <div class="form-group">

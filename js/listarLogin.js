@@ -160,3 +160,161 @@ function carregaPerfilEditar(perfilSelecionado) {
         }
     });
 }
+
+
+
+//Função editar
+
+
+function editarDadosUsuario() {
+
+    const loading = document.getElementById("loading");
+
+    // CAPTURA DOS CAMPOS
+    const id = $("#editId").val();
+    const cpf = $("#cpf").val().trim();
+    const senha = $("#senha").val();
+    const perfil = $("#perfil").val();
+
+    // VALIDAÇÃO
+    if (!id || !cpf || !senha || !perfil) {
+        $("#minhaModal3").modal("show");
+        return;
+    }
+
+    // SERIALIZA O FORMULÁRIO
+    const dados = $("#form-membros").serialize();
+
+    console.log("DADOS ENVIADOS PARA EDIÇÃO:");
+    console.log(dados);
+
+    if (loading) {
+        loading.style.display = "flex";
+    }
+
+    $.ajax({
+
+        url: "../admin/editarLogin.php",
+        type: "POST",
+        data: dados,
+
+        success: function (res) {
+
+            console.log("RESPOSTA PHP:", res);
+
+            if (loading) {
+                loading.style.display = "none";
+            }
+
+            res = res.toString().trim();
+
+            if (res == "3") {
+
+                $("#modalEditar").modal("hide");
+                $("#minhaModal").modal("show");
+
+                if (typeof carregarLogins === "function") {
+                    carregarLogins();
+                }
+
+            } else {
+
+                console.log("ERRO RETORNO PHP:", res);
+                $("#minhaModal2").modal("show");
+
+            }
+        },
+
+        error: function (xhr, status, error) {
+
+            if (loading) {
+                loading.style.display = "none";
+            }
+
+            console.log("STATUS:", status);
+            console.log("ERRO:", error);
+            console.log("RESPOSTA:", xhr.responseText);
+
+            $("#minhaModal2").modal("show");
+        }
+
+    });
+}
+
+
+
+//Função Excluir
+
+
+function deletar() {
+
+    if (!idExcluir) {
+        alert("Nenhum ID selecionado.");
+        return;
+    }
+
+    $.ajax({
+
+        type: 'POST',
+
+        url: '../admin/excluirLogin.php',
+
+        data: {
+            id: idExcluir
+        },
+
+        success: function (d) {
+
+            console.log("Resposta exclusão:", d);
+
+            d = d.toString().trim();
+
+            $('#modalConfirmacao').modal('hide');
+
+            if (d == '3') {
+
+                alert("Sucesso ao excluir!");
+
+                if (typeof carregarLogins === "function") {
+                    carregarLogins();
+                }
+
+                idExcluir = null;
+
+            } else {
+
+                console.log("Erro retorno PHP:", d);
+
+                alert("Erro ao excluir.");
+
+            }
+        },
+
+        error: function (xhr, status, error) {
+
+            $('#modalConfirmacao').modal('hide');
+
+            console.log("STATUS:", status);
+            console.log("ERRO:", error);
+            console.log("RESPOSTA:", xhr.responseText);
+
+            alert("Erro de comunicação com o servidor.");
+
+        }
+
+    });
+}
+
+
+
+var idExcluir = null;
+
+$('#tabelaLogin').on('click', '.btn-excluir', function (e) {
+    e.stopPropagation();
+
+    idExcluir = $(this).data('id');
+
+    console.log("Preparando exclusão:", idExcluir);
+
+    $("#modalConfirmacao").modal("show");
+});

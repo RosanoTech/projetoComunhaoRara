@@ -1,6 +1,10 @@
+// =========================================================
+// LOGIN
+// =========================================================
 
 function login() {
   console.log("aqui");
+
   var dados = $("#form-login").serialize();
   console.log(dados);
 
@@ -11,7 +15,7 @@ function login() {
   console.log(senha);
 
   $.ajax({
-    type: 'POST',//método
+    type: 'POST', // método
     url: 'actions/valida.php',
     cache: false,
     //dataType: 'JSON'
@@ -31,23 +35,21 @@ function login() {
         await mostrarModalSucesso();
 
         setTimeout("window.location.href='admin/administrativo.php'", 3000);
-
-      }
-      else {
+      } else {
         console.log('erro 2');
         //setTextoNoAlert('alert btn-danger text-center','Erro no Login!');
         //alert('erro');
         await mostrarModalErroGenerico();
       }
     }
-  })
-
+  });
 }
 
-
+// =========================================================
+// HELPERS
+// =========================================================
 
 function setTextoNoAlert(classe, message) {
-
   $('.alert').attr('class', classe);
   $('#mensagem').text(message);
 }
@@ -55,6 +57,7 @@ function setTextoNoAlert(classe, message) {
 function mostrarModal(idModal) {
   return new Promise((resolve, reject) => {
     const $modal = $(idModal);
+
     $modal.modal('show');
 
     // foco no título para acessibilidade
@@ -67,7 +70,6 @@ function mostrarModal(idModal) {
 
 function mostrarModalSucesso() {
   mostrarModal('#minhaModal');
-
 }
 
 function mostrarModalErroGenerico() {

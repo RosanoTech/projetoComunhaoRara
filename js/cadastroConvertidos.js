@@ -48,6 +48,7 @@ function salvarMembro() {
     data: $.param(dados),
     dataType: 'json',
     timeout: 15000,
+
     success: function (resposta) {
       if (!resposta || !resposta.status) {
         mostrarModalErroGenerico();
@@ -69,9 +70,11 @@ function salvarMembro() {
           break;
       }
     },
+
     error: function () {
       mostrarModalErroGenerico();
     },
+
     complete: function () {
       botao.prop('disabled', false).text('Enviar Cadastro');
     }
@@ -83,9 +86,9 @@ function salvarMembro() {
 // =========================================================
 
 $(document).ready(function () {
-
   $('#numero_telefone').on('input', function () {
     let v = this.value.replace(/\D/g, '');
+
     if (v.length > 11) v = v.slice(0, 11);
 
     if (v.length <= 10) {
@@ -103,6 +106,7 @@ $(document).ready(function () {
 
   function pesquisacep(valor) {
     const cep = valor.replace(/\D/g, '');
+
     if (cep.length !== 8) return;
 
     $.getJSON(`https://viacep.com.br/ws/${cep}/json/`)
@@ -111,6 +115,7 @@ $(document).ready(function () {
           mostrarModalErroGenerico();
           return;
         }
+
         $('#rua').val(dados.logradouro || '');
         $('#bairro').val(dados.bairro || '');
         $('#cidade').val(dados.localidade || '');
@@ -140,31 +145,38 @@ $(document).ready(function () {
   });
 });
 
+// =========================================================
+// CARREGAR CÉLULAS
+// =========================================================
 
-$(document).ready(function() {
+$(document).ready(function () {
   $(function () {
     const $select = $('#celula');
+
     $select.html('<option value="">Carregando...</option>');
 
     $.ajax({
-        url: 'carregaCelula.php',
-        type: 'GET',
-        dataType: 'json',
-        success: function (celulas) {
-            $select.html('<option value="">Selecione uma célula</option>');
-            $.each(celulas, function (i, celula) {
-                $select.append(
-                    $('<option>', {
-                        value: celula.id,
-                        text: celula.nome
-                    })
-                );
-            });
-        },
-        error: function (xhr, status, error) {
-            console.error('Erro:', error);
-            $select.html('<option value="">Erro ao carregar células</option>');
-        }
+      url: 'carregaCelula.php',
+      type: 'GET',
+      dataType: 'json',
+
+      success: function (celulas) {
+        $select.html('<option value="">Selecione uma célula</option>');
+
+        $.each(celulas, function (i, celula) {
+          $select.append(
+            $('<option>', {
+              value: celula.id,
+              text: celula.nome
+            })
+          );
+        });
+      },
+
+      error: function (xhr, status, error) {
+        console.error('Erro:', error);
+        $select.html('<option value="">Erro ao carregar células</option>');
+      }
     });
-});
+  });
 });

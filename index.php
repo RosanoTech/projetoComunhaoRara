@@ -2,23 +2,25 @@
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Igreja Comunhão Rara</title>
-  <link rel="icon" type="image/jpeg" href="assets/image_logo2.jpeg"/>
+  <link rel="icon" type="image/jpeg" href="assets/image_logo2.jpeg" />
   <link rel="stylesheet" href="css/style.css">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
   <canvas id="fireCanvas"></canvas>
-  
+
   <header class="site-header fade-in">
     <div class="container header-flex">
       <img src="assets/image_logo2.jpeg" alt="Logo Comunhão Rara" class="logo flame-border">
       <nav class="nav-links">
-        <a href="login.php">🔥Login</a>
+        <a href="login.php">🔥 Login</a>
       </nav>
     </div>
   </header>
@@ -40,13 +42,14 @@
   </section>
 
   <footer class="site-footer fade-in">
-  © 2025 Comunhão Rara - Todos os direitos reservados.<br>
-  <small style="color: #ff4444;">
-    Desenvolvido por <a href="https://github.com/RosanoTech" target="_blank" style="color: #ff7777; text-decoration: none;">Gustavo Rosano</a>
-  </small>
-</footer>
-
+    © 2025 Comunhão Rara - Todos os direitos reservados.<br>
+    <small style="color: #ff4444;">
+      Desenvolvido por
+      <a href="https://github.com/RosanoTech" target="_blank" style="color: #ff7777; text-decoration: none;">Gustavo Rosano</a>
+    </small>
+  </footer>
 
   <script src="js/versiculos.js"></script>
 </body>
+
 </html>
