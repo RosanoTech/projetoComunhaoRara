@@ -13,7 +13,10 @@ error_reporting(E_ALL);
 
 include_once '../config/conexao.php';
 
-$sql = "SELECT * FROM perfil order by perfil_nome asc";
+$sql = "SELECT * FROM perfil 
+        WHERE id <> 3 
+        ORDER BY perfil_nome ASC";
+        
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute();

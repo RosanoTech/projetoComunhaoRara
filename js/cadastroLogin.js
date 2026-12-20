@@ -19,6 +19,11 @@ $(function () {
       $select.html('<option value="" style="color:#000;">Selecione um perfil</option>');
 
       $.each(perfis, function (i, perfil) {
+        
+        if(String(perfil.id) === '3'){
+          return;
+        }
+        
         let nome = perfil.perfil_nome;
 
         $select.append(

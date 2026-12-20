@@ -1,0 +1,364 @@
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: linear-gradient(135deg, #080808, #1a1a1a);
+    color: #ffffff;
+}
+
+
+/* =========================================
+   TELA DE LOGIN
+========================================= */
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* =========================================
+   IDENTIDADE VISUAL
+========================================= */
+
+.brand-title {
+    color: #ff3030;
+    font-size: clamp(25px, 5vw, 34px);
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 18px;
+    letter-spacing: 1px;
+}
+
+.logo-cima {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ff3030;
+    margin-bottom: -35px;
+    z-index: 2;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(255, 0, 0, 0.25);
+}
+
+
+/* =========================================
+   CARD DE LOGIN
+========================================= */
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 55px 35px 35px;
+    background: linear-gradient(145deg, #202020, #171717);
+    border: 1px solid rgba(255, 48, 48, 0.7);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 1;
+}
+
+.login-container h2 {
+    color: #ff4040;
+    font-size: 25px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 30px;
+}
+
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: #eeeeee;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 12px 15px;
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #484848;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-group input::placeholder {
+    color: #aaaaaa;
+}
+
+.form-group input:focus {
+    border-color: #ff3030;
+    box-shadow: 0 0 0 3px rgba(255, 48, 48, 0.15);
+}
+
+
+/* =========================================
+   BOTÃO ENTRAR
+========================================= */
+
+.login-btn {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #ed2020, #b90000);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.login-btn:hover {
+    background: linear-gradient(135deg, #ff3838, #d00000);
+    box-shadow: 0 5px 18px rgba(255, 0, 0, 0.25);
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+.login-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+#mensagem {
+    margin-top: 15px;
+    margin-bottom: 0;
+    display: none;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   MODAIS
+========================================= */
+
+.modal-content {
+    background-color: #202020;
+    color: #ffffff;
+    border: 1px solid #ff3030;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: 1px solid #383838;
+}
+
+.modal-header .modal-title {
+    color: #ff4040;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.modal-header .close {
+    color: #ffffff;
+    opacity: 0.8;
+    text-shadow: none;
+}
+
+.modal-body {
+    color: #eeeeee;
+    padding: 25px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.modal-footer {
+    border-top: 1px solid #383838;
+}
+
+.btn-fechar,
+.btn-fechar2,
+.btn-fechar3 {
+    background-color: #d00000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 22px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-fechar:hover,
+.btn-fechar2:hover,
+.btn-fechar3:hover {
+    background-color: #ff3030;
+}
+
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .login-page {
+        padding: 30px 20px;
+    }
+
+    .wrapper {
+        max-width: 400px;
+    }
+
+    .login-container {
+        padding: 55px 25px 30px;
+    }
+
+}
+
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .login-page {
+        padding: 20px 15px;
+    }
+
+    .wrapper {
+        max-width: 100%;
+    }
+
+    .brand-title {
+        margin-bottom: 12px;
+    }
+
+    .logo-cima {
+        width: 95px;
+        height: 95px;
+        margin-bottom: -30px;
+    }
+
+    .login-container {
+        padding: 48px 22px 25px;
+        border-radius: 14px;
+    }
+
+    .login-container h2 {
+        font-size: 23px;
+        margin-bottom: 25px;
+    }
+
+    .form-group input {
+        height: 46px;
+    }
+
+}
+
+
+/* =========================================
+   TELAS COM POUCA ALTURA
+========================================= */
+
+@media (max-height: 550px) {
+
+    .login-page {
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
+
+
+
+/* =========================================
+   MODAL DE SUCESSO - VERDE
+========================================= */
+
+#minhaModal .modal-content {
+    border: 1px solid #28a745;
+}
+
+#minhaModal .modal-title {
+    color: #28d46a;
+}
+
+#minhaModal .btn-fechar {
+    background-color: #218838;
+    color: #ffffff;
+}
+
+#minhaModal .btn-fechar:hover {
+    background-color: #28a745;
+}
+
+#minhaModal .modal-header {
+    border-bottom: 1px solid #285c38;
+}
+
+#minhaModal .modal-footer {
+    border-top: 1px solid #285c38;
+}

@@ -76,7 +76,7 @@
 
             <!-- Editar depois do Fábio informar os dados certos-->
 
-            <label for="celula">Qual é a célula?</label>
+            <label for="celula">Qual é seu CG?</label>
             <select id="celula" name="celula" required>
                 <option value="">Carregando...</option>
             </select>
@@ -171,7 +171,7 @@
                     <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
                 </div>
                 <div class="modal-body">
-                    Preencha CPF, Nome,Telefone e Email
+                    Preencha CPF, Data de nascimento, Nome, Telefone, Email e Informe seu CG
                 </div>
                 <div class="modal-footer">
                     <button class="btn-fechar3" data-dismiss="modal">Fechar</button>
