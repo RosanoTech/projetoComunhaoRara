@@ -16,44 +16,14 @@ console.log('Comecei');
 // 📋 Carregar lista de membros
 // ==============================
 function carregarMembros() {
-  obj = "dadosMembros.php";
+  obj = "dadosConvertidos.php";
 
   $.getJSON(obj, { format: "json" })
-    .done(function (data) {
+    .done(function (resposta) {
+      const data = resposta.data || [];
       console.log(data);
 
       dadosObj = data;
-
-      criarGraficoDonut({
-        canvasId: "graficoAvancai",
-        titulo: "AVANÇAI",
-        sim: dadosObj.filter(m => m.avancai === "sim").length,
-        nao: dadosObj.filter(m => m.avancai === "nao").length,
-        totalSimId: "totalSimAvancai",
-        totalNaoId: "totalNaoAvancai"
-      });
-
-      criarGraficoDonut({
-        canvasId: "graficoGabinete",
-        titulo: "GABINETE",
-        sim: dadosObj.filter(m => m.gabinete === "sim").length,
-        nao: dadosObj.filter(m => m.gabinete === "nao").length,
-        totalSimId: "totalSimGabinete",
-        totalNaoId: "totalNaoGabinete"
-      });
-
-      criarGraficoDonut({
-        canvasId: "graficoTotalMembros",
-        titulo: "TOTAL DE MEMBROS",
-        sim: dadosObj.length,
-        nao: 0,
-        totalSimId: "totalMembros",
-        totalNaoId: null,
-        cores: {
-          sim: "#2ecc71",
-          nao: "#2ecc71"
-        }
-      });
 
       if ($.fn.DataTable.isDataTable("#tabelaMembros")) {
         $("#tabelaMembros").DataTable().clear().destroy();
@@ -69,9 +39,9 @@ function carregarMembros() {
         columns: [
           { data: "id" },
           { data: "nome" },
-          { data: "cpf" },
           {
             data: null,
+            visible: PODE_GERENCIAR,
             createdCell: function (td, cellData, rowData) {
               $(td).addClass("text-center");
 
@@ -204,12 +174,11 @@ function editarDadosUsuario() {
   const loading = document.getElementById("loading");
 
   // CORREÇÃO: Pegando os IDs certos da modal de edição
-  const cpf = $("#editCpf").val();
   const nome = $("#editNome").val();
   const telefone = $("#editTelefone").val();
 
   // VALIDAÇÃO
-  if (!cpf || !nome) { // Tirei o telefone da validação estrita porque no seu objeto de teste ele veio vazio ""
+  if (!nome) { // Tirei o telefone da validação estrita porque no seu objeto de teste ele veio vazio ""
     $("#minhaModal3").modal("show");
     return;
   }
@@ -248,7 +217,7 @@ function editarDadosUsuario() {
   }
 
   $.ajax({
-    url: "../admin/editar.php",
+    url: "../actions/editarConvertidos.php",
     type: "POST",
     data: dados,
 
@@ -299,7 +268,7 @@ function deletar() {
 
   $.ajax({
     type: 'POST',
-    url: '../actions/excluir.php',
+    url: '../actions/excluirConvertidos.php',
     data: {
       id: idExcluir
     },
@@ -446,7 +415,7 @@ async function gerarPDF() {
   const membros = dadosObj;
 
   if (!membros || membros.length === 0) {
-    alert("Nenhum membro encontrado para gerar o PDF.");
+    alert("Nenhum convertido encontrado para gerar o PDF.");
 
     if (btn) {
       btn.innerText = "Gerar PDF";
@@ -498,7 +467,7 @@ async function gerarPDF() {
     doc.setFontSize(18);
     doc.setTextColor("#FF0000");
 
-    doc.text("Lista de Membros", centroX, startYPos, {
+    doc.text("Lista de Convertidos", centroX, startYPos, {
       align: "center"
     });
 
@@ -513,7 +482,7 @@ async function gerarPDF() {
     const hoje = new Date().toLocaleDateString("pt-BR");
 
     doc.text(
-      `Data: ${hoje}    |    Total de membros: ${membros.length}`,
+      `Data: ${hoje}    |    Total de convertidos: ${membros.length}`,
       centroX,
       startYPos + 8,
       { align: "center" }
@@ -522,29 +491,15 @@ async function gerarPDF() {
     const colunas = [
       "ID",
       "Nome",
-      "CPF",
+      "Telefone",
       "Assinatura"
     ];
 
     const linhas = membros.map(membro => {
-      // ============================
-      // ALTERAÇÃO
-      // CPF protegido contra valores inválidos
-      // ============================
-      const cpf = String(membro.cpf || "").replace(/\D/g, "");
-
-      const cpfFormatado =
-        cpf.length === 11
-          ? cpf.replace(
-              /(\d{3})(\d{3})(\d{3})(\d{2})/,
-              "$1.$2.$3-$4"
-            )
-          : cpf;
-
       return [
         membro.id,
         membro.nome,
-        cpfFormatado,
+        membro.numero_telefone || "",
         ""
       ];
     });
@@ -608,7 +563,7 @@ async function gerarPDF() {
       }
     });
 
-    doc.save("lista_de_membros.pdf");
+    doc.save("lista_de_convertidos.pdf");
   } catch (error) {
     console.error(error);
     alert("Erro ao gerar PDF.");
@@ -739,12 +694,6 @@ const dadosExemplo = {
     nao: 8
   }
 };
-
-// Chamar a função quando a página carregar
-document.addEventListener('DOMContentLoaded', function () {
-  // Aqui você pode buscar os dados de uma API ou usar dados estáticos
-  criarTodosGraficos(dadosExemplo);
-});
 
 // Função para atualizar um gráfico específico dinamicamente
 function atualizarGrafico(canvasId, novosDados) {

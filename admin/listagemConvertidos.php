@@ -9,6 +9,7 @@ ini_set('display_errors', 0);
 error_reporting(0);
 
 session_start();
+require_once __DIR__ . '/../config/auth.php';
 
 if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
     header("Location: ../login.php");
@@ -441,7 +442,9 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
     <div class="action-buttons">
         <a href="../admin/administrativo.php" class="btn-voltar">Voltar</a>
         <a href="../actions/cadastroMembros.php" target="_blank"><button class="create-btn">Criar Cadastro</button></a>
-        <button class="create-btn" onclick="gerarPDF()">Criar PDF</button>
+        <?php if (podeGerenciar()): ?>
+            <button class="create-btn" onclick="gerarPDF()">Criar PDF</button>
+        <?php endif; ?>
         <a href="sair.php"><button class="btn-sair">Sair</button></a>
     </div>
 
@@ -464,7 +467,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" style="color:#fff;">&times;</span></button>
-                <h4 class="modal-title" id="modalEditarLabel" style="color: #ff4444;">Editar Membro</h4>
+                <h4 class="modal-title" id="modalEditarLabel" style="color: #ff4444;">Editar Convertido</h4>
             </div>
             <form id="form-membros" onsubmit="event.preventDefault(); editarDadosUsuario();">
                 <input type="hidden" id="editId" name="id">
@@ -552,7 +555,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
                     <h4 class="modal-title" id="modalConfirmacaoLabel" style="color: #ff4444;">Confirmar Exclusão</h4>
                 </div>
                 <div class="modal-body">
-                    <p>Tem certeza de que deseja excluir este membro? Esta ação não poderá ser desfeita.</p>
+                    <p>Tem certeza de que deseja excluir este convertido? Esta ação não poderá ser desfeita.</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
@@ -606,7 +609,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
       </div>
       <div class="modal-body">
-        Preencha CPF, Nome e Telefone.
+        Preencha o Nome.
       </div>
       <div class="modal-footer">
         <button class="btn-fechar3" data-dismiss="modal">Fechar</button>
@@ -630,6 +633,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         </small>
     </footer>
     
+    <script>const PODE_GERENCIAR = <?= podeGerenciar() ? 'true' : 'false' ?>;</script>
     <script src="../js/admConvertidos.js"></script>
 </body>
 </html>

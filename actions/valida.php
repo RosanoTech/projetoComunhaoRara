@@ -4,10 +4,8 @@ session_start();
 
 include_once '../config/conexao.php';
 
-
-$username = $_POST['username'];
-$password = $_POST['password'];
-
+$username = $_POST['username'] ?? '';
+$password = $_POST['password'] ?? '';
 
 if (empty($username) || empty($password)) {
 
@@ -15,79 +13,56 @@ if (empty($username) || empty($password)) {
 
 } else {
 
-    // Busca usuário pelo username
+    // Busca usuário pelo username (agora com o perfil)
     $query_usuario = "
-        SELECT id, cpf, username, password 
-        FROM login 
-        WHERE username = :username 
+        SELECT id, cpf, username, password, perfil
+        FROM login
+        WHERE username = :username
         LIMIT 1
     ";
 
-
     $stmt = $pdo->prepare($query_usuario);
-
     $stmt->execute([
         ':username' => $username
     ]);
 
-
-    $rowCount = $stmt->rowCount();
-
-
-    if ($rowCount != 0) {
+    if ($stmt->rowCount() != 0) {
 
         $row_usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        $senhaBanco = $row_usuario['password'];
-
-
         // Validação da senha criptografada
-        if (password_verify($password, $senhaBanco)) {
-
+        if (password_verify($password, $row_usuario['password'])) {
 
             $cpf = $row_usuario['cpf'];
 
-
             // Busca nome do membro pelo CPF
             $sql = "
-                SELECT nome 
-                FROM membros 
+                SELECT nome
+                FROM membros
                 WHERE cpf = :cpf
             ";
 
-
             $getNome = $pdo->prepare($sql);
-
             $getNome->execute([
                 ':cpf' => $cpf
             ]);
 
-
-            $rowCount2 = $getNome->rowCount();
-
-
-            if ($rowCount2 > 0) {
-
+            if ($getNome->rowCount() > 0) {
                 $row_usuario2 = $getNome->fetch(PDO::FETCH_ASSOC);
-
                 $nome = $row_usuario2['nome'];
-
             } else {
-
                 $nome = null;
-
             }
 
-
             // Criação da sessão do usuário
+            session_regenerate_id(true);
             $_SESSION['id'] = $row_usuario['id'];
             $_SESSION['cpf'] = $cpf;
             $_SESSION['username'] = $row_usuario['username'];
             $_SESSION['nome'] = $nome;
-
+            $_SESSION['perfil'] = (int) $row_usuario['perfil'];
 
             echo "1";
-
 
         } else {
 
@@ -95,7 +70,6 @@ if (empty($username) || empty($password)) {
             echo "2";
 
         }
-
 
     } else {
 

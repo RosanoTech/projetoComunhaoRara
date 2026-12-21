@@ -80,6 +80,7 @@ function carregarMembros() {
 
           {
             data: null,
+            visible: PODE_GERENCIAR,
 
             createdCell: function (td, cellData, rowData) {
 

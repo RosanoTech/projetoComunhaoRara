@@ -37,22 +37,17 @@ function carregaLogin() {
 
               $(td).addClass("text-center");
 
-              $(td).html(`
-                <div class="btn-group">
-                  <button
-                    class="btn btn-sm btn-primary btn-editar"
-                    data-id="${rowData.id}"
-                  >
-                    Editar
-                  </button>
-                  <button
-                    class="btn btn-sm btn-danger btn-excluir"
-                    data-id="${rowData.id}"
-                  >
-                    Excluir
-                  </button>
-                </div>
-              `);
+              let botoes = "";
+
+              if (rowData.pode_editar) {
+                botoes += `<button class="btn btn-sm btn-primary btn-editar" data-id="${rowData.id}">Editar</button>`;
+              }
+
+              if (rowData.pode_excluir) {
+                botoes += `<button class="btn btn-sm btn-danger btn-excluir" data-id="${rowData.id}">Excluir</button>`;
+              }
+
+              $(td).html(`<div class="btn-group">${botoes}</div>`);
             }
           }
         ],

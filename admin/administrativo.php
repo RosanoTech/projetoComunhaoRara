@@ -9,6 +9,7 @@ ini_set('display_errors', 0);
 error_reporting(0);
 
 session_start();
+require_once __DIR__ . '/../config/auth.php';
 
 if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
     header("Location: ../login.php");
@@ -445,10 +446,14 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
 
     <div class="action-buttons">
         <a href="../actions/cadastroMembros.php" target="_blank"><button class="create-btn">Criar Cadastro</button></a>
-        <a href="../actions/criarLogin.php" target="_blank"><button class="create-btn">Criar Login</button></a>
+        <?php if (podeGerenciar()): ?>
+            <a href="../actions/criarLogin.php" target="_blank"><button class="create-btn">Criar Login</button></a>
+        <?php endif; ?>
         <a href="../admin/listagemLogin.php" target="_blank"><button class="create-btn">Listar Login</button></a>
         <a href="../admin/listagemConvertidos.php" class="create-btn">Tabela dos Convertidos</a>
-        <button class="create-btn" onclick="gerarPDF()">Criar PDF</button>
+        <?php if (podeGerenciar()): ?>
+            <button class="create-btn" onclick="gerarPDF()">Criar PDF</button>
+        <?php endif; ?>
         <a href="sair.php"><button class="btn-sair">Sair</button></a>
     </div>
 
@@ -790,6 +795,7 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
 
 </footer>
     
+    <script>const PODE_GERENCIAR = <?= podeGerenciar() ? 'true' : 'false' ?>;</script>
     <script src="../js/adm.js"></script>
 </body>
 
