@@ -4,6 +4,7 @@
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,22 +29,28 @@
             <h2>Informações Pessoais</h2>
 
             <label>CPF:</label>
-            <input type="text" id="cpf" name="cpf" required/>
+            <input type="text" id="cpf" name="cpf" required />
+
             <label>Senha:</label>
-            <input type="password" id="senha" name="senha" required/>
-            
-            <label for="">Administrador tem acesso total ao sistema.</label>
-            <label for="">Obreiro não visualiza CPF, não edita e não exclui.</label>
+            <input type="password" id="senha" name="senha" required />
+
+            <label for="" style="display:block; font-weight:normal;">
+                <strong>Administrador Pleno:</strong> edita e exclui membros e convertidos e cria PDF. Pode criar apenas logins de Operador. Vê somente o próprio CPF e altera apenas a própria senha.
+            </label>
+
+            <label for="" style="display:block; font-weight:normal;">
+                <strong>Operador:</strong> apenas visualiza membros e convertidos. Não edita, não exclui, não cria PDF e não cria logins. Vê somente o próprio CPF e altera apenas a própria senha.
+            </label>
+
             <label for="perfil">Perfil:</label>
-            <select style="color: black;" id="perfil" name="perfil" required> 
+            <select style="color: black;" id="perfil" name="perfil" required>
                 <option value="">Carregando...</option>
-            </select>   
+            </select>
 
-
-            
             <button type="button" class="botao-gradiente" onclick="salvarPerfil()">
                 Cadastrar
             </button>
+
         </div>
     </form>
 
@@ -62,6 +69,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../js/cadastroLogin.js"></script>
 
+    <!-- Modal: sucesso -->
     <div class="modal fade" id="minhaModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content custom-modal">
@@ -79,6 +87,7 @@
         </div>
     </div>
 
+    <!-- Modal: erro -->
     <div class="modal fade" id="minhaModal2" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content custom-modal2">
@@ -96,6 +105,7 @@
         </div>
     </div>
 
+    <!-- Modal: campos obrigatórios -->
     <div class="modal fade" id="minhaModal3" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content custom-modal3">
@@ -113,6 +123,7 @@
         </div>
     </div>
 
+    <!-- Modal: CPF duplicado -->
     <div class="modal fade" id="mostrarModalCpfDuplicado" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content custom-modal2">
@@ -132,4 +143,5 @@
     </div>
 
 </body>
+
 </html>

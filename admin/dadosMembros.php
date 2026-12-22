@@ -1,9 +1,13 @@
 <?php
+require_once __DIR__ . '/../config/auth.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
+// Só quem está logado recebe a lista
+exigeLogin();
+
 // Conexão com o banco
-include_once '../config/conexao.php';
+include_once __DIR__ . '/../config/conexao.php';
 
 // Verifica se a conexão existe
 if (!isset($pdo)) {
@@ -29,26 +33,23 @@ try {
 
     $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    if (count($result) > 0) {
-
-        echo json_encode(
-            $result,
-            JSON_UNESCAPED_UNICODE
-        );
-
-    } else {
-
-        echo json_encode([]);
-
+    // CPF: o servidor remove o que a pessoa não pode ver
+    foreach ($result as &$membro) {
+        if (!podeVerCpf($membro['cpf'] ?? '')) {
+            $membro['cpf'] = null;
+        }
     }
+    unset($membro);
+
+    echo json_encode($result, JSON_UNESCAPED_UNICODE);
 
 } catch (PDOException $e) {
 
+    error_log('[dadosMembros] ' . $e->getMessage());
+
     echo json_encode([
         'status' => 'error',
-        'message' => $e->getMessage()
+        'message' => 'Erro ao carregar membros'
     ]);
 
 }
-
-?>

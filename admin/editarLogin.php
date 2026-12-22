@@ -1,67 +1,78 @@
-
 <?php
-
-session_start();
+require_once __DIR__ . '/../config/auth.php';
 
 header('Content-Type: text/plain; charset=utf-8');
 
+ini_set('display_errors', 0);
+error_reporting(0);
+
+// Precisa estar logado
+exigeLogin();
+
 try {
 
-    // CONEXÃO
-    include_once("../config/conexao.php");
+    include_once(__DIR__ . "/../config/conexao.php");
 
     if (!isset($pdo)) {
         throw new Exception("Conexão PDO não encontrada.");
     }
 
-    // RECEBE OS DADOS
-    $id = intval($_POST['id'] ?? 0);
-    $cpf = trim($_POST['cpf'] ?? '');
-    $senha = $_POST['senha'] ?? '';
+    $id     = intval($_POST['id'] ?? 0);
+    $senha  = $_POST['senha'] ?? '';
     $perfil = intval($_POST['perfil'] ?? 0);
 
-    // VALIDAÇÃO
-    if ($id <= 0 || $cpf === '' || $senha === '' || $perfil <= 0) {
-        throw new Exception("Dados inválidos: ID, CPF, senha ou perfil.");
+    if ($id <= 0 || $senha === '') {
+        throw new Exception("Dados inválidos: ID ou senha.");
     }
 
-    // HASH DA SENHA
+    // Todos alteram a própria senha. Só o Master altera a de outros.
+    if (!podeEditarLogin($id)) {
+        http_response_code(403);
+        echo "0";
+        exit;
+    }
+
+    if (podeMudarPerfil($id)) {
+        // Master editando OUTRO login: pode escolher o perfil
+        if (!in_array($perfil, [PERFIL_PLENO, PERFIL_OPERADOR, PERFIL_MASTER], true)) {
+            throw new Exception("Perfil inválido.");
+        }
+    } else {
+        // Ninguém muda o próprio perfil: mantém o que está no banco
+        $st = $pdo->prepare("SELECT perfil FROM login WHERE id = ?");
+        $st->execute([$id]);
+        $perfilBanco = $st->fetchColumn();
+
+        if ($perfilBanco === false) {
+            throw new Exception("Login não encontrado.");
+        }
+        $perfil = (int) $perfilBanco;
+    }
+
     $senhaHash = password_hash($senha, PASSWORD_BCRYPT);
 
     if ($senhaHash === false) {
         throw new Exception("Erro ao criptografar senha.");
     }
 
-    // SQL
     $sql = "UPDATE login SET
-                cpf = :cpf,
                 `password` = :senha,
                 perfil = :perfil,
                 `update` = NOW()
             WHERE id = :id";
 
     $stmt = $pdo->prepare($sql);
-
     $stmt->execute([
-        ':cpf' => $cpf,
-        ':senha' => $senhaHash,
+        ':senha'  => $senhaHash,
         ':perfil' => $perfil,
-        ':id' => $id
+        ':id'     => $id
     ]);
 
     echo "3";
 
 } catch (Throwable $e) {
-
     error_log("ERRO editarLogin.php: " . $e->getMessage());
-
-    // TEMPORÁRIO: MOSTRA O ERRO PARA DIAGNÓSTICO
-    echo "ERRO PHP: " . $e->getMessage();
-
+    echo "0";
 }
 
 exit;
-
-
-
-?>

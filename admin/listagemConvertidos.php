@@ -234,14 +234,35 @@ if (empty($_SESSION['id']) && empty($_SESSION['nome'])) {
         .modal-footer {
             border-top: 1px solid #444;
         }
-        .modal-body input {
+        .modal-body .form-control,
+        .modal-body input,
+        .modal-body select {
             background-color: #2b2b2b;
             color: #fff;
             border: 1px solid #555;
+            box-shadow: none;
         }
-        .modal-body input:focus {
+        .modal-body .form-control:focus,
+        .modal-body input:focus,
+        .modal-body select:focus {
             background-color: #333;
             color: #fff;
+        }
+        .modal-body select option {
+            background-color: #2b2b2b;
+            color: #fff;
+        }
+        /* Modo VISUALIZAR (campos travados) no tema escuro */
+        .modal-body .form-control[disabled],
+        .modal-body .form-control[readonly],
+        .modal-body input[disabled],
+        .modal-body select[disabled] {
+            background-color: #242424;
+            color: #ddd;
+            -webkit-text-fill-color: #ddd;
+            border: 1px solid #444;
+            opacity: 1;
+            cursor: default;
         }
         .modal-body label {
             color: #ccc;

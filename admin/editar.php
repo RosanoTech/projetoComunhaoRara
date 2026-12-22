@@ -8,6 +8,10 @@ ini_set('display_errors', 0);
 error_reporting(0);
 
 session_start();
+require_once __DIR__ . '/../config/auth.php';
+
+// Só Master e Pleno podem editar/excluir. Operador recebe erro 403.
+exigeGerenciar();
 ob_start();
 
 include_once '../config/conexao.php';
@@ -54,6 +58,19 @@ $avancai = $_POST["avancai"] ?? null;
 $gabinete = $_POST["gabinete"] ?? null;
 
 $email = $_POST["email"] ?? null;
+
+// ==========================================
+// CPF: quem não pode ver o CPF não pode trocá-lo (mantém o do banco)
+// ==========================================
+if (!empty($id)) {
+    $stCpf = $pdo->prepare("SELECT cpf FROM membros WHERE id = ?");
+    $stCpf->execute([(int) $id]);
+    $cpfAtual = $stCpf->fetchColumn();
+
+    if ($cpfAtual !== false && !podeVerCpf($cpfAtual)) {
+        $cpf = $cpfAtual;
+    }
+}
 
 // ==========================================
 // VALIDAÇÃO

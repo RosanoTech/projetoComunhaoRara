@@ -1,26 +1,24 @@
 <?php
+require_once __DIR__ . '/../config/auth.php';
+
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: GET, PUT, POST, DELETE");
 header('Content-Type: application/json; charset=utf-8');
 
-require_once __DIR__ . '/../config/auth.php';
-exigeLogin(); // quem não está logado não vê nada
+exigeLogin();
 
 include_once(__DIR__ . "/../config/conexao.php");
 
 try {
-    $meuId = (int) $_SESSION['id'];
-    $souMaster = (perfilAtual() === PERFIL_MASTER);
-
     $sql = "SELECT l.id, l.cpf, l.perfil, p.perfil_nome
             FROM login AS l
             INNER JOIN perfil AS p ON p.id = l.perfil";
     $params = [];
 
-    // Pleno e Operador: só o próprio login
-    if (!$souMaster) {
-        $sql .= " WHERE l.id = :meu_id";
-        $params[':meu_id'] = $meuId;
+    // Pleno e Operador veem só o próprio login. Master vê todos.
+    if (!ehMaster()) {
+        $sql .= " WHERE l.id = :meu";
+        $params[':meu'] = meuId();
     }
 
     $sql .= " ORDER BY l.id ASC";
@@ -30,11 +28,16 @@ try {
 
     $dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // Quais botões cada linha pode ter (só o Master edita/exclui aqui;
-    // ninguém exclui o próprio login)
+    // O servidor já diz o que cada linha permite
     foreach ($dados as &$d) {
-        $d['pode_editar']  = $souMaster;
-        $d['pode_excluir'] = $souMaster && ((int) $d['id'] !== $meuId);
+        $idLinha = (int) $d['id'];
+        $d['pode_editar']       = podeEditarLogin($idLinha);
+        $d['pode_excluir']      = podeExcluirLogin($idLinha);
+        $d['pode_mudar_perfil'] = podeMudarPerfil($idLinha);
+
+        if (!podeVerCpf($d['cpf'])) {
+            $d['cpf'] = null;
+        }
     }
     unset($d);
 
@@ -42,11 +45,13 @@ try {
         'status' => 'success',
         'total'  => count($dados),
         'data'   => $dados
-    ]);
+    ], JSON_UNESCAPED_UNICODE);
+
 } catch (PDOException $e) {
+    error_log('[listarPerfil] ' . $e->getMessage());
     echo json_encode([
         'status'  => 'error',
-        'message' => 'Erro ao listar.',
+        'message' => 'Erro ao listar logins',
         'data'    => []
     ]);
 }

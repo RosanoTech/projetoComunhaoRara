@@ -1,18 +1,13 @@
 <?php
-session_start();
+require_once __DIR__ . '/../config/auth.php'; // já inicia a sessão
 
-// Bloqueia acesso se não estiver logado
-//if (empty($_SESSION['id']) || empty($_SESSION['nome'])) {
-    //header("Location: ../excluir.php");
-   // exit;
-//}
+// Só Master e Pleno podem excluir convertidos
+exigeGerenciar();
 
 header('Access-Control-Allow-Origin: *');
 
 // Conexão com o banco
-require_once '../config/conexao.php'; // sem acento
-
-$id = $_POST["id"];
+require_once __DIR__ . '/../config/conexao.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 

@@ -41,27 +41,31 @@ function carregarMembros() {
           { data: "nome" },
           {
             data: null,
-            visible: PODE_GERENCIAR,
             createdCell: function (td, cellData, rowData) {
               $(td).addClass("text-center");
 
-              $(td).html(`
-                <div class="btn-group">
-                  <button
-                    class="btn btn-sm btn-primary btn-editar"
-                    data-id="${rowData.id}"
-                  >
-                    Editar
-                  </button>
-
-                  <button
-                    class="btn btn-sm btn-danger btn-excluir"
-                    data-id="${rowData.id}"
-                  >
-                    Excluir
-                  </button>
-                </div>
-              `);
+              if (PODE_GERENCIAR) {
+                $(td).html(`
+                  <div class="btn-group">
+                    <button
+                      class="btn btn-sm btn-primary btn-editar"
+                      data-id="${rowData.id}"
+                    >
+                      Editar
+                    </button>
+  
+                    <button
+                      class="btn btn-sm btn-danger btn-excluir"
+                      data-id="${rowData.id}"
+                    >
+                      Excluir
+                    </button>
+                  </div>
+                `);
+              } else {
+                // Operador: só visualiza (reaproveita o botão do modal)
+                $(td).html(`<button class="btn btn-sm btn-primary btn-editar" data-id="${rowData.id}">Visualizar</button>`);
+              }
             }
           }
         ]
@@ -153,6 +157,7 @@ function abrirModalEditar(membro) {
   $(".modal-body input, .modal-body select").trigger("change");
 
   // Abre a modal na tela
+  aplicarModoLeitura(!PODE_GERENCIAR);
   $("#modalEditar").modal("show");
 }
 
@@ -754,3 +759,18 @@ function carregarCelulasEditar(celulaSelecionada) {
     }
   });
 }
+
+// ==========================================
+// MODO VISUALIZAR (Operador): campos travados e sem botão de salvar
+// ==========================================
+function aplicarModoLeitura(ler) {
+  $("#modalEditar .modal-body input, #modalEditar .modal-body select").prop("disabled", ler);
+  $("#modalEditar .modal-footer .btn-danger").toggle(!ler);
+  $("#modalEditar .modal-footer .btn-default").text(ler ? "Fechar" : "Cancelar");
+  $("#modalEditarLabel").text((ler ? "Visualizar " : "Editar ") + "Convertido");
+}
+
+// O select de células é recarregado depois: garante o modo certo quando o modal termina de abrir
+$('#modalEditar').on('shown.bs.modal', function () {
+  aplicarModoLeitura(!PODE_GERENCIAR);
+});

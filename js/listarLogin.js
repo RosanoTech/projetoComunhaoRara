@@ -15,6 +15,8 @@ function carregaLogin() {
 
       dadosObj = resposta.data || [];
 
+      const temAcoes = dadosObj.some(d => d.pode_editar || d.pode_excluir);
+
       if ($.fn.DataTable.isDataTable("#tabelaLogin")) {
         $("#tabelaLogin").DataTable().clear().destroy();
       }
@@ -33,6 +35,7 @@ function carregaLogin() {
           { data: "perfil_nome", title: "perfil" },
           {
             data: null,
+            visible: temAcoes,   // se ninguém tem ação (Operador), a coluna some
             createdCell: function (td, cellData, rowData) {
 
               $(td).addClass("text-center");
@@ -40,7 +43,8 @@ function carregaLogin() {
               let botoes = "";
 
               if (rowData.pode_editar) {
-                botoes += `<button class="btn btn-sm btn-primary btn-editar" data-id="${rowData.id}">Editar</button>`;
+                const textoBotao = rowData.pode_mudar_perfil ? "Editar" : "Alterar senha";
+                botoes += `<button class="btn btn-sm btn-primary btn-editar" data-id="${rowData.id}">${textoBotao}</button>`;
               }
 
               if (rowData.pode_excluir) {
@@ -102,7 +106,26 @@ function abrirModalEditar(login) {
     $("#cpf").val(login.cpf);
     
     
-    carregaPerfilEditar(login.perfil);
+    // Senha atual nunca é mostrada: o campo sempre abre vazio
+    $("#senha").val("").attr("autocomplete", "new-password");
+
+    // CPF só aparece para conferência, ninguém altera por aqui
+    $("#cpf").prop("readonly", true);
+
+    if (login.pode_mudar_perfil) {
+        // Master editando OUTRO login: pode trocar o perfil
+        $("#modalEditarLabel").text("Editar login");
+        $("#perfil").closest(".form-group").show();
+        carregaPerfilEditar(login.perfil);
+    } else {
+        // Próprio login: só a senha. O perfil fica escondido e travado
+        $("#modalEditarLabel").text("Alterar senha");
+        $("#perfil")
+            .html('<option value="' + login.perfil + '">' + String(login.perfil_nome).toUpperCase() + '</option>')
+            .val(String(login.perfil))
+            .prop("disabled", true)
+            .closest(".form-group").hide();
+    }
 
     // Força o gatilho de mudança caso use máscaras ou plugins que dependam disso
     $(".modal-body input, .modal-body select").trigger("change");
@@ -115,6 +138,7 @@ function carregaPerfilEditar(perfilSelecionado) {
     console.log(perfilSelecionado);
 
     const $select = $('#perfil'); // ajuste o seletor se necessário
+    $select.prop('disabled', false);
 
     $.ajax({
         url: '../actions/carregaPerfil.php',
@@ -133,10 +157,6 @@ function carregaPerfilEditar(perfilSelecionado) {
 
             $.each(perfis, function (i, perfil) {
                 
-                if(String(perfil.id) === '3'){
-                   return;
-                
-                }
                 const nome = perfil.perfil_nome;
                 const selecionado = String(perfil.id) === String(perfilSelecionado);
 
@@ -172,12 +192,11 @@ function editarDadosUsuario() {
 
     // CAPTURA DOS CAMPOS
     const id = $("#editId").val();
-    const cpf = $("#cpf").val().trim();
     const senha = $("#senha").val();
     const perfil = $("#perfil").val();
 
     // VALIDAÇÃO
-    if (!id || !cpf || !senha || !perfil) {
+    if (!id || !senha || !perfil) {
         $("#minhaModal3").modal("show");
         return;
     }
@@ -213,8 +232,8 @@ function editarDadosUsuario() {
                 $("#modalEditar").modal("hide");
                 $("#minhaModal").modal("show");
 
-                if (typeof carregarLogins === "function") {
-                    carregarLogins();
+                if (typeof carregaLogin === "function") {
+                    carregaLogin();
                 }
 
             } else {
@@ -275,8 +294,8 @@ function deletar() {
 
                 alert("Sucesso ao excluir!");
 
-                if (typeof carregarLogins === "function") {
-                    carregarLogins();
+                if (typeof carregaLogin === "function") {
+                    carregaLogin();
                 }
 
                 idExcluir = null;
